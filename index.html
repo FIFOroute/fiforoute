@@ -492,6 +492,8 @@
   .lm-done.show{display:block;}
   .lm-done .btn{margin-top:6px;}
   .lm-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;}
+  .lm-alt{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line-strong);}
+  .lm-alt-title{font-size:14px;font-weight:700;color:var(--ice);margin:0 0 10px;}
   @media(max-width:560px){
     .lm-form .btn{width:100%;}
     .lm-top{gap:12px;}
@@ -1106,38 +1108,39 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
             <div class="quiz-tips-title">3 вещи, на которые стоит обратить внимание</div>
             <ol id="quizTipsList"></ol>
           </div>
-          <div class="quiz-result-actions">
-            <a href="https://t.me/fiforoute_support_bot?start=quiz" target="_blank" rel="noopener" class="btn btn-primary" id="quizCtaTg">Бесплатный разбор в Telegram</a>
-            <a href="#contact" class="btn btn-ghost" id="quizCtaContact">Выбрать пакет</a>
-          </div>
-          <p class="quiz-result-note">Бесплатно: проверим вакансию или подскажем, с чего начать именно вам. Покупать ничего не нужно.</p>
-          <div class="lead-magnet">
+          <div class="lead-magnet lm-main">
             <div class="lm-top">
               <div class="lm-ic">📄</div>
               <div>
-                <h4>Забрать бесплатный чек-лист: 12 документов для работы за границей</h4>
-                <p>PDF на 6 страниц: что готовить заранее, сколько оформляется каждый документ и в каком порядке их делать. Можно скачать сразу — почта по желанию.</p>
+                <h4>Заберите чек-лист «12 документов для работы за границей» и свой план</h4>
+                <p>PDF на 6 страниц: что готовить заранее, сколько оформляется каждый документ и в каком порядке их делать. Плюс план из 3 шагов по вашим ответам теста.</p>
               </div>
             </div>
+            <!-- 28.11: galvenais ceļš — Telegram (bots uzreiz sūta PDF + plānu, tālāk bezmaksas vakances pārbaude) -->
+            <div class="quiz-result-actions">
+              <a href="https://t.me/fiforoute_support_bot?start=quiz" target="_blank" rel="noopener" class="btn btn-primary" id="quizCtaTg">Получить в Telegram — сразу</a>
+              <a href="#contact" class="btn btn-ghost" id="quizCtaContact">Выбрать пакет</a>
+            </div>
+            <p class="quiz-result-note">Бот пришлёт PDF и ваш план за пару секунд. Там же можно бесплатно проверить вакансию до отклика. Покупать ничего не нужно.</p>
 
-            <div id="lmFormWrap">
+            <div id="lmFormWrap" class="lm-alt">
+              <p class="lm-alt-title">Удобнее по почте?</p>
               <div class="lm-form">
                 <div class="lm-field">
-                  <input type="email" id="lmEmail" placeholder="Ваш e-mail (необязательно)" autocomplete="email" inputmode="email">
+                  <input type="email" id="lmEmail" placeholder="Ваш e-mail" autocomplete="email" inputmode="email">
                 </div>
                 <input type="text" class="lm-hp" id="lmCompany" tabindex="-1" autocomplete="off" aria-hidden="true">
-                <button type="button" class="btn btn-primary" id="lmSubmit">Получить чек-лист</button>
+                <button type="button" class="btn btn-ghost" id="lmSubmit">Прислать на почту</button>
               </div>
               <label class="lm-consent">
                 <input type="checkbox" id="lmConsent">
-                <span>Согласен получить чек-лист и изредка — полезные материалы о работе на вахте и offshore. Отписаться можно в любой момент. <a href="privacy-policy.html" target="_blank" rel="noopener">Политика конфиденциальности</a>.</span>
+                <span>Согласен получить чек-лист, план и изредка — полезные материалы о работе на вахте и offshore. Отписаться можно в любой момент. <a href="privacy-policy.html" target="_blank" rel="noopener">Политика конфиденциальности</a>.</span>
               </label>
               <div class="lm-msg" id="lmMsg"></div>
             </div>
 
             <div class="lm-done" id="lmDone">
               <div class="lm-msg ok show" id="lmDoneText"></div>
-              <a href="assets/fifo-route-checklist-dokumentov.pdf" download class="btn btn-ghost" id="lmDownload">⬇ Скачать PDF</a>
             </div>
           </div>
 
@@ -1893,8 +1896,19 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       }
 
       window.__fifoQuizPackage = recommendedPackage;
-      const ctaTg = document.getElementById('quizCtaTg');  // bots sveic ar testa rezultātu (tg-agent quiz_welcome)
-      if(ctaTg) ctaTg.href = 'https://t.me/fiforoute_support_bot?start=quiz_' + (recommendedPackage === 'Акселератор' ? 'akselerator' : 'start');
+      // 28.11: bots uzreiz sūta PDF + plānu pēc atbildēm. Kodi = growth-engine/agents/core/quiz_plan.py (LETTERS, ORDER)
+      const ctaTg = document.getElementById('quizCtaTg');
+      const L = {specialty:{tech:'t',worker:'w',marine:'m',none:'n'}, english:{basic:'b',conversational:'c',fluent:'f',none:'n'},
+                 passport:{valid_long:'l',valid_soon:'s',planning:'p',none:'n'}, experience:{international:'i',domestic:'d',none:'n'},
+                 certs:{gwo:'g',offshore:'o',other:'x',none:'n'}, rotation:{done:'d',ready:'r',unsure:'u'}};
+      const code = ['specialty','english','passport','experience','certs','rotation'].map(q => (L[q][answers[q]] || 'z')).join('');
+      if(ctaTg){
+        ctaTg.href = 'https://t.me/fiforoute_support_bot?start=plan_' + code + '_' + (recommendedPackage === 'Акселератор' ? 'a' : 's');
+        ctaTg.onclick = function(){
+          if (typeof gtag === 'function') gtag('event', 'generate_lead', {method: 'quiz_telegram_plan'});
+          if (typeof clarity === 'function') clarity('event', 'quiz_telegram_plan');
+        };
+      }
       window.__fifoQuizAnswers = JSON.parse(JSON.stringify(answers));
       resultTitle.textContent = title;
       resultText.textContent = text;
@@ -1955,24 +1969,24 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       btn.addEventListener('click', function(){
         var val = (email.value || '').trim();
 
-        // Ничего не ввели — просто отдаём файл. Почта добровольная.
+        // 28.11: чек-лист — в обмен на контакт (почта здесь или Telegram кнопкой выше)
         if(!val){
-          if (typeof gtag === 'function') gtag('event', 'lead_magnet_download', {method: 'no_email'});
-          finish('Готово — чек-лист можно скачать прямо сейчас.');
-          setTimeout(function(){ document.getElementById('lmDownload').click(); }, 250);
+          email.classList.add('err');
+          say('Введите e-mail — или получите чек-лист и план в Telegram кнопкой выше, сразу.', 'bad');
+          email.focus();
           return;
         }
 
         if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)){
           email.classList.add('err');
-          say('Проверьте адрес — кажется, в нём опечатка. Или оставьте поле пустым и скачайте файл без почты.', 'bad');
+          say('Проверьте адрес — кажется, в нём опечатка.', 'bad');
           email.focus();
           return;
         }
         email.classList.remove('err');
 
         if(!consent.checked){
-          say('Отметьте согласие — или оставьте поле почты пустым и скачайте файл сразу.', 'bad');
+          say('Отметьте согласие — или получите чек-лист в Telegram кнопкой выше.', 'bad');
           return;
         }
 
@@ -1994,13 +2008,13 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         function ok(){
           if (typeof gtag === 'function') gtag('event', 'generate_lead', {method: 'quiz_lead_magnet'});
           if (typeof clarity === 'function') clarity('event', 'lead_magnet_email');
-          finish('Почти готово! Отправили письмо на ' + val + ' — нажмите в нём ссылку подтверждения, и мы пришлём чек-лист на почту. Письма нет за 15 минут — проверьте «Спам». А файл можно скачать уже сейчас кнопкой ниже.');
+          finish('Почти готово! Отправили письмо на ' + val + ' — нажмите в нём ссылку подтверждения, и мы пришлём чек-лист и ваш план. Письма нет за 15 минут — проверьте «Спам». А если удобнее, получите всё сразу в Telegram кнопкой выше.');
         }
 
         if(!WEBHOOK_URL){
-          // Вебхук ещё не подключён — не теряем человека, отдаём файл сразу.
-          if (typeof gtag === 'function') gtag('event', 'lead_magnet_download', {method: 'email_no_webhook'});
-          finish('Готово — скачайте чек-лист кнопкой ниже.');
+          // Вебхук не подключён — отправляем человека в Telegram, там чек-лист сразу.
+          say('Отправка на почту сейчас недоступна — получите чек-лист и план в Telegram кнопкой выше.', 'bad');
+          btn.disabled = false; btn.textContent = 'Прислать на почту';
           return;
         }
 
@@ -2013,9 +2027,10 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         }).then(function(){
           ok();
         }).catch(function(){
-          // Сеть не ответила — человек всё равно получает файл.
-          if (typeof gtag === 'function') gtag('event', 'lead_magnet_download', {method: 'webhook_failed'});
-          finish('С отправкой письма возникла заминка, но файл доступен — скачайте его кнопкой ниже.');
+          // Сеть не ответила — не теряем человека: Telegram отдаёт чек-лист сразу.
+          if (typeof gtag === 'function') gtag('event', 'lead_magnet_error', {method: 'webhook_failed'});
+          say('Не получилось отправить. Попробуйте ещё раз — или получите чек-лист и план в Telegram кнопкой выше.', 'bad');
+          btn.disabled = false; btn.textContent = 'Прислать на почту';
         });
       });
 
@@ -2024,11 +2039,6 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         if(e.key === 'Enter'){ e.preventDefault(); btn.click(); }
       });
 
-      // Скачивание PDF — в аналитику
-      var dl = document.getElementById('lmDownload');
-      if(dl) dl.addEventListener('click', function(){
-        if (typeof gtag === 'function') gtag('event', 'file_download', {file_name: 'checklist_12_dokumentov'});
-      });
     })();
 
     if(restartBtn){
@@ -2044,7 +2054,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         if(w) w.style.display = '';
         if(d) d.classList.remove('show');
         if(m) m.className = 'lm-msg';
-        if(b){ b.disabled = false; b.textContent = 'Получить чек-лист'; }
+        if(b){ b.disabled = false; b.textContent = 'Прислать на почту'; }
         showStep(0);
       });
     }

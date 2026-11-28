@@ -62,8 +62,9 @@
     <h1 id="title">Подтверждаем адрес…</h1>
     <p class="sub" id="sub">Секунду, это займёт пару мгновений.</p>
     <div id="okBox" class="hide">
-      <a class="btn" href="assets/fifo-route-checklist-dokumentov.pdf" download>⬇ Скачать чек-лист сейчас</a>
-      <a class="btn ghost" href="https://t.me/fiforoute_support_bot?start=checklist" target="_blank" rel="noopener">Задать вопрос в Telegram</a>
+      <p class="sub" style="margin-top:26px;color:var(--ice);font-weight:600;">Следующий шаг — бесплатно: пришлите вакансию, которая вам нравится, и мы проверим её до отклика — нет ли признаков мошенников и что уточнить у работодателя.</p>
+      <a class="btn" href="https://t.me/fiforoute_support_bot?start=check" target="_blank" rel="noopener">Проверить вакансию в Telegram</a>
+      <p class="alt" style="margin-top:14px;"><a href="assets/fifo-route-checklist-dokumentov.pdf" download>Скачать чек-лист здесь (PDF)</a></p>
     </div>
     <a id="retry" class="btn hide" href="#">Подтвердить ещё раз</a>
     <p class="alt">Вопросы? <a href="https://t.me/fiforoute_support_bot" target="_blank" rel="noopener">Telegram-бот</a> или <a href="mailto:hello@fiforoute.work">hello@fiforoute.work</a></p>
@@ -93,7 +94,7 @@
       .then(function(r){ return r.json(); })
       .then(function(d){
         if(d && d.ok){
-          show('ok', 'Адрес подтверждён — спасибо!', 'Письмо с чек-листом (PDF) придёт на вашу почту в течение 10–15 минут. Если не видите — проверьте папку «Спам». А пока файл можно скачать прямо здесь.');
+          show('ok', 'Готово! Чек-лист и план уже летят на почту', 'Письмо с PDF и вашим планом по ответам теста придёт в течение 10–15 минут. Если не видите — проверьте папку «Спам».');
           $('okBox').classList.remove('hide');
         } else if(d && d.error === 'unsubscribed'){
           show('bad', 'Вы отписались от писем', 'Писать на этот адрес мы не будем. Чек-лист можно скачать на главной странице после теста.');
