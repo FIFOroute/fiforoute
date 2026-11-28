@@ -494,6 +494,9 @@
   .lm-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;}
   .lm-alt{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line-strong);}
   .lm-alt-title{font-size:14px;font-weight:700;color:var(--ice);margin:0 0 10px;}
+  .lm-web{font-size:12.5px;color:var(--slate-light);margin:-8px 0 0;}
+  .lm-web a{color:var(--orange);text-decoration:underline;}
+  @media(max-width:760px){.lm-web{display:none;}}
   @media(max-width:560px){
     .lm-form .btn{width:100%;}
     .lm-top{gap:12px;}
@@ -1122,6 +1125,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
               <a href="#contact" class="btn btn-ghost" id="quizCtaContact">Выбрать пакет</a>
             </div>
             <p class="quiz-result-note">Бот пришлёт PDF и ваш план за пару секунд. Там же можно бесплатно проверить вакансию до отклика. Покупать ничего не нужно.</p>
+            <p class="lm-web">Не открывается на компьютере? <a href="https://web.telegram.org/k/#@fiforoute_support_bot" target="_blank" rel="noopener" id="quizTgWeb">Откройте в Telegram Web</a></p>
 
             <div id="lmFormWrap" class="lm-alt">
               <p class="lm-alt-title">Удобнее по почте?</p>
@@ -1904,6 +1908,9 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       const code = ['specialty','english','passport','experience','certs','rotation'].map(q => (L[q][answers[q]] || 'z')).join('');
       if(ctaTg){
         ctaTg.href = 'https://t.me/fiforoute_support_bot?start=plan_' + code + '_' + (recommendedPackage === 'Акселератор' ? 'a' : 's');
+        // Datorā bez Telegram Desktop t.me neatveras — Telegram Web ar to pašu start parametru
+        const tgWeb = document.getElementById('quizTgWeb');
+        if(tgWeb) tgWeb.href = 'https://web.telegram.org/k/#?tgaddr=' + encodeURIComponent('tg://resolve?domain=fiforoute_support_bot&start=plan_' + code + '_' + (recommendedPackage === 'Акселератор' ? 'a' : 's'));
         ctaTg.onclick = function(){
           if (typeof gtag === 'function') gtag('event', 'generate_lead', {method: 'quiz_telegram_plan'});
           if (typeof clarity === 'function') clarity('event', 'quiz_telegram_plan');
