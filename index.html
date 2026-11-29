@@ -362,17 +362,31 @@
   /* ===== ABOUT ===== */
   .about{background:var(--navy);}
   .about-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:70px;align-items:center;}
-  .about-visual{
-    background:
-      linear-gradient(160deg, rgba(11,22,34,0.65), rgba(11,22,34,0.92)),
-      url('https://images.unsplash.com/photo-1628147529780-36964fbb8d54?w=900&q=80&auto=format&fit=crop') center/cover no-repeat;
-    border:1px solid var(--line);border-radius:var(--radius);padding:40px;position:relative;min-height:400px;
-    display:flex;flex-direction:column;justify-content:space-between;
-    box-shadow:0 30px 60px -30px rgba(0,0,0,0.6);
+  /* 29.11: īstas bildes no vējparka — lielā bilde + maza «uz galda» + citāts stikla kartītē */
+  .ab-visual{position:relative;padding:0 34px 150px 0;}
+  .ab-main{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3.4;border:1px solid var(--line-strong);
+    box-shadow:0 40px 80px -40px rgba(0,0,0,0.75);background:var(--navy-soft);}
+  .ab-main img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02);transition:transform 1.2s ease;}
+  .ab-visual:hover .ab-main img{transform:scale(1.07);}
+  .ab-main::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,22,34,0) 40%,rgba(11,22,34,0.88) 100%);}
+  .ab-tag{position:absolute;top:16px;left:16px;z-index:2;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;
+    background:rgba(11,22,34,0.7);backdrop-filter:blur(8px);border:1px solid var(--line-strong);padding:7px 12px;border-radius:999px;}
+  .ab-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(43,217,163,0.18);}
+  .ab-inset{position:absolute;right:0;top:-28px;width:42%;aspect-ratio:1;border-radius:14px;overflow:hidden;z-index:3;
+    border:5px solid var(--ice);box-shadow:0 30px 60px -20px rgba(0,0,0,0.8);transform:rotate(3deg);transition:transform .4s ease;}
+  .ab-inset img{width:100%;height:100%;object-fit:cover;display:block;}
+  .ab-visual:hover .ab-inset{transform:rotate(0deg) translateY(-4px);}
+  .ab-quote{position:absolute;left:22px;right:56px;bottom:0;z-index:4;padding:22px 24px 20px;border-radius:16px;
+    background:rgba(16,30,46,0.82);backdrop-filter:blur(12px);border:1px solid var(--line-strong);box-shadow:0 30px 60px -30px rgba(0,0,0,0.8);}
+  .ab-quote .qm{position:absolute;top:-24px;left:20px;width:46px;height:46px;border-radius:12px;background:var(--orange);color:#10131a;
+    font-family:'Oswald',sans-serif;font-size:42px;line-height:58px;text-align:center;box-shadow:0 12px 30px -8px var(--orange-glow);}
+  .ab-quote blockquote{font-size:17.5px;font-weight:600;color:var(--ice);margin:10px 0 12px;line-height:1.5;}
+  .ab-quote .cite{font-size:12.5px;color:var(--slate-light);border-top:1px solid var(--line);padding-top:10px;}
+  @media(max-width:760px){
+    .ab-visual{padding:0 14px 170px 0;}
+    .ab-quote{left:10px;right:24px;}
+    .ab-quote blockquote{font-size:15.5px;}
   }
-  .about-visual .quote-mark{font-family:'Oswald',sans-serif;font-size:64px;color:var(--orange);line-height:0.6;}
-  .about-visual blockquote{font-size:19px;color:var(--ice);margin:18px 0 26px;font-weight:500;text-shadow:0 2px 12px rgba(0,0,0,0.5);}
-  .about-visual .cite{font-size:13.5px;color:var(--slate-light);border-top:1px solid var(--line);padding-top:16px;}
   .about-points{display:flex;flex-direction:column;gap:26px;}
   .point{display:flex;gap:18px;}
   .point .num{
@@ -610,14 +624,55 @@
 
   /* ===== VISA ===== */
   .visa{background:linear-gradient(180deg, var(--navy-deep), var(--navy));position:relative;}
-  .visa-photo{
-    position:relative;border-radius:var(--radius);overflow:hidden;margin-bottom:50px;min-height:220px;
-    background:
-      linear-gradient(90deg, rgba(11,22,34,0.92) 0%, rgba(11,22,34,0.55) 55%, rgba(11,22,34,0.25) 100%),
-      url('https://images.unsplash.com/photo-1641736494066-bd18237ede26?w=1800&q=80&auto=format&fit=crop') center 30%/cover no-repeat;
-    display:flex;align-items:center;padding:36px 40px;border:1px solid var(--line);
+  /* 29.11: vīzu reklāmkarogs — skats no gondolas + «iekāpšanas karte» (process, ne solījums) */
+  .vb{position:relative;border-radius:var(--radius);overflow:hidden;min-height:320px;border:1px solid var(--line-strong);margin-bottom:50px;
+    display:flex;align-items:center;justify-content:flex-end;padding:36px 40px;background:var(--navy-soft);}
+  .vb-bg{position:absolute;inset:0;}
+  .vb-bg img{width:100%;height:100%;object-fit:cover;object-position:center 45%;display:block;}
+  .vb::before{content:"";position:absolute;inset:0;z-index:1;
+    background:linear-gradient(90deg,rgba(11,22,34,0.86) 0%,rgba(11,22,34,0.35) 45%,rgba(11,22,34,0.05) 100%);}
+  .vb-text{position:absolute;left:40px;top:50%;transform:translateY(-50%);z-index:2;max-width:380px;}
+  .vb-text .eyebrow{margin-bottom:10px;}
+  .vb-text h3{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:30px;line-height:1.1;}
+  .vb-text h3 span{color:var(--orange);}
+  .pass{position:relative;z-index:2;display:flex;width:min(470px,100%);border-radius:16px;overflow:hidden;
+    background:var(--ice);color:#10131a;box-shadow:0 40px 80px -30px rgba(0,0,0,0.85);transform:rotate(-2deg);transition:transform .4s ease;}
+  .vb:hover .pass{transform:rotate(0deg) translateY(-4px);}
+  .pass-main{flex:1;padding:18px 20px 16px;}
+  .pass-top{display:flex;justify-content:space-between;align-items:center;font-family:'Oswald',sans-serif;font-size:12px;
+    letter-spacing:.16em;text-transform:uppercase;color:#5b6675;}
+  .pass-top b{color:var(--orange-deep);}
+  .pass-route{display:flex;align-items:center;gap:10px;margin:12px 0 4px;}
+  .pass-route .city{font-family:'Oswald',sans-serif;font-size:26px;font-weight:700;letter-spacing:.02em;}
+  .pass-route .line{flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--orange) 0 8px,transparent 8px 14px);position:relative;}
+  .pass-route .line::after{content:"✈";position:absolute;right:-4px;top:-12px;font-size:18px;color:var(--orange);}
+  .pass-sub{display:flex;justify-content:space-between;font-size:11.5px;color:#5b6675;}
+  .pass-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;padding-top:12px;border-top:1px dashed #c4ccd6;}
+  .pass-steps div{font-size:11px;color:#5b6675;text-transform:uppercase;letter-spacing:.08em;}
+  .pass-steps b{display:block;font-family:'Oswald',sans-serif;font-size:15px;color:#10131a;letter-spacing:.02em;}
+  .pass-stub{width:96px;border-left:2px dashed #c4ccd6;background:#e4eaf1;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:8px;padding:12px 8px;position:relative;}
+  .pass-stub::before,.pass-stub::after{content:"";position:absolute;left:-11px;width:20px;height:20px;border-radius:50%;background:var(--navy-deep);}
+  .pass-stub::before{top:-10px;} .pass-stub::after{bottom:-10px;}
+  .pass-stub .fr{width:40px;height:40px;border-radius:9px;background:var(--orange);color:#10131a;font-family:'Oswald',sans-serif;
+    font-weight:700;display:flex;align-items:center;justify-content:center;font-size:17px;}
+  .pass-stub .bars{width:62px;height:34px;background:repeating-linear-gradient(90deg,#10131a 0 2px,transparent 2px 4px,#10131a 4px 5px,transparent 5px 8px);}
+  .vb-note{position:absolute;right:18px;bottom:12px;z-index:2;font-size:11.5px;color:rgba(238,243,248,0.75);}
+  @media(max-width:760px){
+    .vb{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:24px 18px;min-height:0;gap:22px;}
+    .vb::before{background:linear-gradient(180deg,rgba(11,22,34,0.85) 0%,rgba(11,22,34,0.35) 60%,rgba(11,22,34,0.6) 100%);}
+    .vb-text{position:relative;left:auto;top:auto;transform:none;}
+    .vb-text h3{font-size:24px;}
+    .pass{transform:none;}
+    .pass-main{min-width:0;padding:14px 14px 12px;}
+    .pass-route{gap:6px;}
+    .pass-route .city{font-size:17px;white-space:nowrap;}
+    .pass-sub{font-size:10.5px;gap:8px;}
+    .pass-steps b{font-size:13px;}
+    .pass-stub{width:58px;flex-shrink:0;}
+    .pass-stub .bars{display:none;}
+    .vb-note{display:none;}
   }
-  .visa-photo p{max-width:480px;font-size:16px;color:var(--ice);font-weight:500;text-shadow:0 2px 10px rgba(0,0,0,0.5);}
   .visa-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
   .visa-steps{display:flex;flex-direction:column;}
   .visa-step{display:flex;gap:22px;padding:26px 0;border-bottom:1px solid var(--line);}
@@ -1004,12 +1059,17 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   <!-- ABOUT -->
   <section class="about" id="about">
     <div class="wrap about-grid">
-      <div class="about-visual reveal">
-        <div>
-          <div class="quote-mark">“</div>
-          <blockquote>Визу мы не обещаем — её выдаёт консульство. Обещаем другое: на каждом шаге у вас будет человек, который ответит на вопрос.</blockquote>
+      <div class="ab-visual reveal">
+        <div class="ab-main">
+          <img src="assets/segments/about_komanda.jpg" alt="Бригада в спецодежде у секций башни ветряка" width="960" height="680" loading="lazy">
+          <span class="ab-tag">Реальная стройка ветропарка</span>
         </div>
-        <div class="cite">Основатели FIFO Route — бывшие рекрутеры офшорных проектов в Австралии, Канаде, Норвегии, Катаре и ОАЭ</div>
+        <div class="ab-inset"><img src="assets/segments/about_inset.jpg" alt="Ветряк и кран на площадке" width="480" height="480" loading="lazy"></div>
+        <div class="ab-quote">
+          <div class="qm">“</div>
+          <blockquote>Визу мы не обещаем — её выдаёт консульство. Обещаем другое: на каждом шаге у вас будет человек, который ответит на вопрос.</blockquote>
+          <div class="cite">Основатели FIFO Route — бывшие рекрутеры офшорных проектов в Австралии, Канаде, Норвегии, Катаре и ОАЭ</div>
+        </div>
       </div>
       <div class="reveal">
         <span class="eyebrow">Почему с нами, а не в одиночку</span>
@@ -1220,8 +1280,26 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   <!-- VISA -->
   <section class="visa" id="visa">
     <div class="wrap">
-      <div class="visa-photo reveal">
-        <p>От первого разбора документов до посадки на рейс — мы рядом на каждом шаге визового маршрута.</p>
+      <div class="vb reveal">
+        <div class="vb-bg"><img src="assets/segments/visa_gondola.jpg" alt="Вид на ветропарк с высоты гондолы" width="960" height="480" loading="lazy"></div>
+        <div class="vb-text">
+          <span class="eyebrow">Визовый маршрут</span>
+          <h3>От первого разбора документов — <span>до посадки на рейс</span></h3>
+        </div>
+        <div class="pass" aria-label="Схема маршрута: из вашего города до объекта">
+          <div class="pass-main">
+            <div class="pass-top"><span>FIFO Route · маршрут</span><b>Посадочный</b></div>
+            <div class="pass-route"><span class="city">ВАШ ГОРОД</span><span class="line"></span><span class="city">ОБЪЕКТ</span></div>
+            <div class="pass-sub"><span>Откуда угодно</span><span>Ветропарк · платформа</span></div>
+            <div class="pass-steps">
+              <div>Шаг 1<b>Маршрут</b></div>
+              <div>Шаг 2<b>Документы</b></div>
+              <div>Шаг 3<b>Подача</b></div>
+            </div>
+          </div>
+          <div class="pass-stub"><div class="fr">FR</div><div class="bars" aria-hidden="true"></div></div>
+        </div>
+        <span class="vb-note">Фото: вид с гондолы ветряка</span>
       </div>
     </div>
     <div class="wrap visa-grid">
