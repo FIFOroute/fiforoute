@@ -269,8 +269,29 @@
     background:
       radial-gradient(ellipse at 78% -5%, rgba(255,122,46,0.18), transparent 52%),
       radial-gradient(ellipse at 8% 95%, rgba(43,217,163,0.09), transparent 48%),
-      linear-gradient(180deg, rgba(9,17,27,0.90), rgba(9,17,27,0.97)),
-      url('https://images.unsplash.com/photo-1722183704200-e96339975ba4?w=1800&q=80&auto=format&fit=crop') center 30%/cover no-repeat;
+      var(--navy-deep);
+  }
+  /* 29.11: fons — īsta bilde no vējparka (lāpstiņas celšana); kreisajā pusē tumšs teksta lasāmībai */
+  .hero-bg{position:absolute;inset:0;z-index:0;}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:70% 40%;display:block;animation:heroZoom 24s ease-in-out infinite alternate;}
+  @keyframes heroZoom{from{transform:scale(1.02);}to{transform:scale(1.1);}}
+  .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:
+      linear-gradient(90deg,rgba(9,17,27,0.96) 0%,rgba(9,17,27,0.86) 38%,rgba(9,17,27,0.42) 68%,rgba(9,17,27,0.25) 100%),
+      linear-gradient(180deg,rgba(9,17,27,0.35) 0%,rgba(9,17,27,0) 30%,rgba(9,17,27,0) 70%,rgba(11,22,34,1) 100%);}
+  .hero .hero-card{background:linear-gradient(160deg,rgba(22,40,60,0.78),rgba(16,30,46,0.86));backdrop-filter:blur(10px);}
+  .hero .btn-ghost{background:rgba(11,22,34,0.45);backdrop-filter:blur(6px);}
+  .hero-photo-tag{position:absolute;right:24px;bottom:22px;z-index:2;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;
+    color:rgba(238,243,248,0.85);background:rgba(11,22,34,0.55);backdrop-filter:blur(6px);border:1px solid var(--line-strong);
+    padding:6px 11px;border-radius:999px;}
+  .hero-photo-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);}
+  @media (prefers-reduced-motion: reduce){.hero-bg img{animation:none;}}
+  @media(max-width:1024px){
+    .hero::before{background:linear-gradient(180deg,rgba(9,17,27,0.25) 0%,rgba(9,17,27,0.55) 28%,rgba(9,17,27,0.88) 52%,rgba(9,17,27,0.96) 75%,rgba(11,22,34,1) 100%);}
+    .hero-bg{height:62%;}
+    .hero-bg img{object-position:60% 30%;}
+    .hero h1,.hero .eyebrow{text-shadow:0 2px 14px rgba(0,0,0,0.6);}
+    .hero-photo-tag{top:84px;bottom:auto;right:16px;}
   }
   .hero::after{
     content:"";position:absolute;inset:0;pointer-events:none;
@@ -1016,6 +1037,12 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 
   <!-- HERO -->
   <section class="hero">
+    <div class="hero-bg">
+      <picture>
+        <source media="(max-width: 1024px)" srcset="assets/segments/hero_celsana_m.jpg">
+        <img src="assets/segments/hero_celsana.jpg" alt="Подъём лопасти ветряка краном на стройке ветропарка" width="1280" height="860" fetchpriority="high">
+      </picture>
+    </div>
     <svg class="route-line" viewBox="0 0 1440 700" preserveAspectRatio="none" aria-hidden="true">
       <path d="M-40,560 C280,480 420,300 720,330 C1020,360 1140,180 1500,120"/>
       <circle cx="720" cy="330" r="5"/>
@@ -1044,6 +1071,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         </div>
       </div>
     </div>
+    <span class="hero-photo-tag">Реальная стройка ветропарка</span>
   </section>
 
   <!-- TRUST BAR -->
