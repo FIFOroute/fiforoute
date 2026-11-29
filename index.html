@@ -399,6 +399,43 @@
   .segment-card p{color:var(--slate-light);font-size:14px;margin-bottom:16px;flex-grow:1;}
   .segment-card .link{color:var(--orange);font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px;transition:gap .15s;}
   .segment-card .link:hover{gap:10px;}
+  /* 29.11: kartītes ar īstām bildēm no vējparka, klienta balss virsraksti, cenas zīme, sava poga */
+  .sg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .sg{position:relative;display:flex;flex-direction:column;background:linear-gradient(170deg,var(--navy-soft),var(--navy));
+    border:1px solid var(--line-strong);border-radius:var(--radius);overflow:hidden;
+    transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;}
+  .sg:hover{transform:translateY(-6px);border-color:var(--orange);box-shadow:0 26px 60px -28px var(--orange-glow);}
+  .sg-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--navy);}
+  .sg-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease;filter:saturate(1.05) contrast(1.05);}
+  .sg:hover .sg-img img{transform:scale(1.07);}
+  .sg-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,22,34,0) 35%,rgba(16,30,46,0.95) 100%);}
+  .sg-chip{position:absolute;left:14px;bottom:14px;z-index:2;font-size:12.5px;font-weight:700;letter-spacing:.02em;
+    background:rgba(11,22,34,0.78);backdrop-filter:blur(6px);border:1px solid var(--line-strong);color:var(--ice);
+    padding:6px 11px;border-radius:999px;}
+  .sg-chip b{color:var(--green);font-weight:800;}
+  .sg-chip.paid b{color:var(--orange);}
+  .sg-start{position:absolute;top:14px;left:14px;z-index:2;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.14em;
+    text-transform:uppercase;background:var(--orange);color:#10131a;padding:6px 11px;border-radius:6px;font-weight:600;}
+  .sg-body{display:flex;flex-direction:column;gap:12px;padding:20px 22px 22px;flex:1;}
+  .sg-who{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--slate-light);font-weight:700;}
+  .sg h4{font-size:21px;line-height:1.2;text-transform:none;font-weight:600;letter-spacing:0;}
+  .sg p{color:var(--slate-light);font-size:14.5px;flex:1;}
+  .sg-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 16px;border-radius:10px;
+    font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--ice);border:1px solid var(--line-strong);background:rgba(255,255,255,0.03);transition:all .2s ease;}
+  .sg-btn:hover{border-color:var(--orange);color:var(--orange);}
+  .sg.top{border-color:rgba(255,122,46,0.55);box-shadow:0 20px 50px -30px var(--orange-glow);}
+  .sg.top .sg-btn{background:linear-gradient(135deg,var(--orange),var(--orange-deep));color:#10131a;border-color:transparent;}
+  .sg.top .sg-btn:hover{color:#10131a;filter:brightness(1.08);}
+  .sg-note{margin-top:18px;font-size:12.5px;color:var(--slate);display:flex;align-items:center;gap:8px;}
+  .sg-note::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);}
+  @media(max-width:1080px){.sg-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:640px){
+    .sg-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -16px;padding:4px 16px 18px;scrollbar-width:none;}
+    .sg-grid::-webkit-scrollbar{display:none;}
+    .sg{flex:0 0 84%;scroll-snap-align:start;}
+    .sg h4{font-size:20px;}
+  }
 
   /* ===== QUIZ ===== */
   .quiz-widget{
@@ -1005,34 +1042,60 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       <div class="section-head reveal">
         <span class="eyebrow">Кому мы помогаем</span>
         <h2>С чего начать именно вам</h2>
-        <p>Выберите, что ближе к вашей ситуации, — покажем первый шаг.</p>
+        <p>Узнайте себя в одной из ситуаций — и сделайте первый шаг. Первые два — бесплатно.</p>
       </div>
-      <div class="segments-grid">
-        <div class="segment-card reveal">
-          <div class="ico">🧭</div>
-          <h4>Впервые думаю о вахте за границей</h4>
-          <p>Не знаете, с чего начать и реально ли это с вашим опытом. Минутный тест покажет первые три шага.</p>
-          <a href="#quiz" class="link">Пройти тест →</a>
-        </div>
-        <div class="segment-card reveal">
-          <div class="ico">🔁</div>
-          <h4>Работаю руками, но не на ветряках</h4>
-          <p>Автослесарь, электрик, сварщик, промальпинист. Ваш опыт ближе к ветрякам, чем кажется, — покажем, что из него уже подходит.</p>
-          <a href="#quiz" class="link">Пройти тест →</a>
-        </div>
-        <div class="segment-card reveal">
-          <div class="ico">📭</div>
-          <h4>Отправляю отклики — в ответ тишина</h4>
-          <p>Скорее всего, резюме отсеивает программа ещё до рекрутера. Аудит под вакансию за $39 покажет, что именно мешает.</p>
-          <a href="#services" class="link">Узнать причину →</a>
-        </div>
-        <div class="segment-card reveal">
-          <div class="ico">🛂</div>
-          <h4>Хочу, чтобы меня провели по всему пути</h4>
-          <p>От выбора страны и визовых документов до билетов — ведём вас по каждому шагу.</p>
-          <a href="#visa" class="link">Раздел про визу →</a>
-        </div>
+      <div class="sg-grid">
+        <article class="sg top reveal">
+          <div class="sg-img">
+            <img src="assets/segments/card1_gondola.jpg" alt="Вид с гондолы ветряка на ветропарк" width="800" height="600" loading="lazy">
+            <span class="sg-start">Начните здесь</span>
+            <span class="sg-chip"><b>Бесплатно</b> · 1 минута</span>
+          </div>
+          <div class="sg-body">
+            <span class="sg-who">Впервые думаю о вахте</span>
+            <h4>«Хочу на вахту за границу — но не знаю, с чего начать»</h4>
+            <p>Минутный тест покажет, подходит ли ваш опыт, и даст план из 3 шагов. Чек-лист документов — в подарок.</p>
+            <a class="sg-btn" href="#quiz">Пройти тест →</a>
+          </div>
+        </article>
+        <article class="sg reveal">
+          <div class="sg-img">
+            <img src="assets/segments/card2_instrumenti.jpg" alt="Гидравлический инструмент на фланце ветряка" width="800" height="600" loading="lazy">
+            <span class="sg-chip"><b>Бесплатно</b> · в Telegram</span>
+          </div>
+          <div class="sg-body">
+            <span class="sg-who">Работаю руками</span>
+            <h4>«Я механик, сварщик или электрик. Подойдёт ли мой опыт?»</h4>
+            <p>Ваш опыт ближе к ветрякам и платформам, чем кажется. Напишите боту, кем работаете, — подскажем, что уже подходит.</p>
+            <a class="sg-btn" href="https://t.me/fiforoute_support_bot?start=seg_opyt" target="_blank" rel="noopener">Спросить в Telegram →</a>
+          </div>
+        </article>
+        <article class="sg reveal">
+          <div class="sg-img">
+            <img src="assets/segments/card3_lapstina.jpg" alt="Лопасть ветряка на траверсе крана" width="800" height="496" loading="lazy">
+            <span class="sg-chip paid"><b>$39</b> · отчёт за 2 дня</span>
+          </div>
+          <div class="sg-body">
+            <span class="sg-who">Откликаюсь — тишина</span>
+            <h4>«Отправил 30 откликов — и ни одного ответа»</h4>
+            <p>Чаще всего резюме отсеивает программа ещё до рекрутера. Аудит под конкретную вакансию покажет, что именно мешает.</p>
+            <a class="sg-btn" href="/pakety/audit/">Узнать причину — $39 →</a>
+          </div>
+        </article>
+        <article class="sg reveal">
+          <div class="sg-img">
+            <img src="assets/segments/card4_celsana.jpg" alt="Подъём лопасти ветряка краном" width="800" height="600" loading="lazy">
+            <span class="sg-chip paid"><b>Под ключ</b> · один менеджер</span>
+          </div>
+          <div class="sg-body">
+            <span class="sg-who">Хочу пройти весь путь</span>
+            <h4>«Проведите меня от резюме до вылета»</h4>
+            <p>Страна и легальный маршрут для вашего паспорта, документы, подготовка к собеседованию — с вами один менеджер на весь путь.</p>
+            <a class="sg-btn" href="#services">Смотреть пакеты →</a>
+          </div>
+        </article>
       </div>
+      <p class="sg-note">Реальные фото со строительства ветропарка</p>
 
       <div class="quiz-widget reveal" id="quiz">
         <div class="quiz-head">
