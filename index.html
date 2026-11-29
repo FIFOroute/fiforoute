@@ -1869,19 +1869,19 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
           <div class="feed-head">
             <div class="ch-ava">FR</div>
             <div><b>FIFO Route</b><span>Telegram-канал</span></div>
-            <span class="feed-tag">Пример поста</span>
+            <span class="feed-tag" id="kn-tag">Пример поста</span>
           </div>
           <div class="feed-body">
             <div class="bubble">
-              <p class="h">🛠 Вакансия дня · 27.11.2026</p>
+              <p class="h">🛠 Вакансия дня · <span id="kn-date">27.11.2026</span></p>
               <p class="mut">Свежая вакансия с нашего радара:</p>
               <div class="v">
-                <b>Competent Wind Turbine Technicians</b>
-                📍 Великобритания · ветропарк<br>
-                ✅ GWO (BST), модули ART/BTT, оффшорная медкомиссия (OEUK)
+                <b id="kn-title">Competent Wind Turbine Technicians</b>
+                📍 <span id="kn-place">Великобритания · ветропарк</span><br>
+                ✅ <span id="kn-reqs">GWO (BST), модули ART/BTT, оффшорная медкомиссия (OEUK)</span>
               </div>
               <p>Нашли свою? До отклика пришлите её в наш <span class="lnk">бот</span> — бесплатно проверим на признаки мошенничества.</p>
-              <div class="meta"><span>👁 канал</span><span>09:01</span></div>
+              <div class="meta"><span>👁 канал</span><span id="kn-time">09:01</span></div>
             </div>
             <div class="bubble b2">
               <p class="h">💬 «Все сертификаты всегда нужно оплачивать самому»</p>
@@ -2885,6 +2885,22 @@ document.addEventListener('DOMContentLoaded', function(){
     btns.forEach(function(b){ b.addEventListener('click', function(){ user = true; mode(b.dataset.mode === 'safe'); }); });
     if('IntersectionObserver' in window){ var io2 = new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io2.disconnect(); setTimeout(function(){ if(!user) mode(true); }, 1800); } }, {threshold:.3}); io2.observe(rk); }
   }
+})();
+</script>
+<script>
+/* 29.11: «Вакансия дня» — jaunākā vakance no Telegram kanāla (data/kanals.json atjauno sistēma pati).
+   Ja faila nav vai tas ir bojāts — paliek statiskais paraugs. Tikai textContent (nekāda HTML no faila). */
+(function(){
+  var ok=/^\d{2}\.\d{2}\.\d{4}$/, $=function(i){return document.getElementById(i);};
+  if(!$('kn-title')||!window.fetch) return;
+  fetch('/data/kanals.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+    if(!d||!ok.test(d.date||'')||!d.title) return;
+    $('kn-date').textContent=d.date; $('kn-title').textContent=String(d.title).slice(0,90);
+    $('kn-place').textContent=String(d.place||'').slice(0,90); $('kn-reqs').textContent=String(d.reqs||'').slice(0,180);
+    if(/^\d{2}:\d{2}$/.test(d.time||'')) $('kn-time').textContent=d.time;
+    var p=d.date.split('.'), age=(Date.now()-new Date(+p[2],p[1]-1,+p[0]))/864e5;
+    if(age<21) $('kn-tag').textContent='Последний пост';
+  }).catch(function(){});
 })();
 </script>
 </body>
