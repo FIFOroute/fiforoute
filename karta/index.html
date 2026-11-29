@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Карта вахты: офшорные ветропарки и платформы Европы | FIFO Route</title>
+<meta name="description" content="Интерактивная карта офшорных ветропарков и нефтегазовых платформ Европы: что работает, что строится, кто нужен на объектах и сколько вакансий в каждой стране. Данные EMODnet, обновляются еженедельно.">
+<link rel="canonical" href="https://fiforoute.work/karta/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Карта вахты: ветропарки и платформы Европы">
+<meta property="og:description" content="Интерактивная карта офшорных ветропарков и нефтегазовых платформ Европы: что работает, что строится, кто нужен на объектах и сколько вакансий в каждой стране. Данные EMODnet, обновляются еженедельно.">
+<meta property="og:url" content="https://fiforoute.work/karta/">
+<meta property="og:image" content="https://fiforoute.work/assets/og-banner.jpg">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="FIFO Route">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/FR.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0b1622">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Карта вахты: офшорные ветропарки и платформы Европы",
+ "url":"https://fiforoute.work/karta/","inLanguage":"ru","description":"Интерактивная карта офшорных ветропарков и нефтегазовых платформ Европы: что работает, что строится, кто нужен на объектах и сколько вакансий в каждой стране. Данные EMODnet, обновляются еженедельно.",
+ "isBasedOn":{"@type":"Dataset","name":"EMODnet Human Activities: Wind Farms; Offshore Installations",
+   "url":"https://emodnet.ec.europa.eu/human-activities","license":"https://creativecommons.org/licenses/by/4.0/"},
+ "publisher":{"@type":"Organization","name":"FIFO Route","url":"https://fiforoute.work/"}}
+</script>
+<style>
+  :root{
+    --navy-deep:#0b1622; --navy:#101e2e; --navy-soft:#16283c;
+    --slate:#5c7187; --slate-light:#9fb0c2; --ice:#eef3f8;
+    --orange:#ff7a2e; --orange-deep:#e2611a; --green:#2bd9a3;
+    --line:rgba(255,255,255,0.08); --line-strong:rgba(255,255,255,0.14);
+    --orange-glow:rgba(255,122,46,.55);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Manrope',sans-serif;background:var(--navy-deep);color:var(--ice);
+    line-height:1.7;-webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(ellipse at 80% -5%, rgba(255,122,46,0.10), transparent 55%);
+  }
+  a{color:var(--orange);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  header{position:sticky;top:0;z-index:50;background:rgba(11,22,34,0.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
+  .nav{max-width:900px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;}
+  .logo{display:flex;align-items:center;gap:11px;font-family:'Oswald',sans-serif;font-weight:700;font-size:21px;letter-spacing:0.02em;color:var(--ice);flex-shrink:0;}
+  .logo:hover{text-decoration:none;}
+  .logo span.accent{color:var(--orange);}
+  .logo .mark{width:38px;height:38px;flex-shrink:0;filter:drop-shadow(0 4px 12px rgba(255,122,46,0.35));}
+  .nav .back{font-family:'Manrope';font-size:14px;color:var(--slate-light);font-weight:600;}
+  footer{border-top:1px solid var(--line);margin-top:40px;}
+  .foot-inner{max-width:820px;margin:0 auto;padding:34px 24px;display:flex;justify-content:space-between;
+    align-items:center;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--slate);}
+  .foot-inner a{color:var(--slate-light);}
+  :root{--slate:#8094a9;--green:#2bd9a3;--blue:#58a6ff;--amber:#ffc24a;--orange-glow:rgba(255,122,46,0.55);--line-strong:rgba(255,255,255,0.14);--radius:18px;}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 24px;}
+  .eyebrow{display:inline-flex;align-items:center;gap:12px;font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:0.18em;text-transform:uppercase;color:var(--orange);font-weight:600;margin-bottom:16px;}
+  .eyebrow::before{content:"";width:28px;height:2px;background:linear-gradient(90deg,var(--orange),transparent);}
+  h1,h2{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.01em;line-height:1.12;}
+
+  .om{padding:70px 0 80px;}
+  .om-head{max-width:820px;margin-bottom:26px;}
+  .om-head h1{font-size:clamp(30px,4.2vw,46px);margin-bottom:14px;}
+  .om-head h1 span{color:var(--orange);}
+  .om-head p{color:var(--slate-light);font-size:16.5px;}
+  .om-stats{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 18px;}
+  .om-stat{background:var(--navy);border:1px solid var(--line-strong);border-radius:12px;padding:10px 14px;min-width:120px;}
+  .om-stat b{display:block;font-family:'Oswald',sans-serif;font-size:26px;line-height:1.1;}
+  .om-stat span{font-size:12.5px;color:var(--slate-light);}
+  .om-grid{display:grid;grid-template-columns:1fr 330px;gap:16px;align-items:stretch;}
+  .om-mapbox{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line-strong);min-height:620px;background:#0a1420;}
+  #map{position:absolute;inset:0;}
+  .om-bar{position:absolute;z-index:500;left:12px;top:12px;right:12px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none;}
+  .om-chip{pointer-events:auto;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-strong);background:rgba(11,22,34,.85);backdrop-filter:blur(6px);
+    color:var(--ice);font:600 12.5px 'Manrope',sans-serif;padding:6px 11px;border-radius:99px;cursor:pointer;transition:.15s;}
+  .om-chip i{width:10px;height:10px;border-radius:50%;flex:none}
+  .om-chip.off{opacity:.45}
+  .om-chip .n{font-size:11px;color:var(--slate-light)}
+  .om-sel{pointer-events:auto;margin-left:auto;background:rgba(11,22,34,.85);border:1px solid var(--line-strong);color:var(--ice);border-radius:99px;padding:6px 10px;font:600 12.5px 'Manrope',sans-serif;}
+  .om-legend{position:absolute;z-index:500;left:12px;bottom:12px;background:rgba(11,22,34,.85);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:11.5px;color:var(--slate-light);}
+
+  /* sānu panelis */
+  .om-side{display:flex;flex-direction:column;gap:12px;}
+  .om-card{background:linear-gradient(160deg,var(--navy-soft),var(--navy));border:1px solid var(--line-strong);border-radius:var(--radius);padding:16px 18px;}
+  .om-card h3{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:15px;letter-spacing:.04em;margin-bottom:10px;}
+  .om-card h3 small{display:block;font-family:'Manrope',sans-serif;text-transform:none;letter-spacing:0;font-size:12px;color:var(--slate);font-weight:500;margin-top:2px}
+  .om-c{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;font-size:13.5px;padding:5px 0;border-bottom:1px solid var(--line);cursor:pointer}
+  .om-c:last-child{border-bottom:0}
+  .om-c:hover span{color:var(--orange)}
+  .om-c b{font-variant-numeric:tabular-nums}
+  .om-c small{grid-column:1/-1;color:var(--slate);font-size:11.5px;margin-top:-4px}
+  .om-cta{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 16px;border-radius:12px;text-decoration:none;
+    background:linear-gradient(135deg,var(--orange),var(--orange-deep));color:#10131a;font-family:'Oswald',sans-serif;letter-spacing:.05em;text-transform:uppercase;font-weight:600;box-shadow:0 10px 30px -10px var(--orange-glow);}
+  .om-muted{font-size:12px;color:var(--slate);margin-top:8px;}
+  .om-attr{margin-top:12px;font-size:11.5px;color:var(--slate);}
+  .om-attr a{color:var(--slate-light);}
+
+  /* popup */
+  .leaflet-popup-content-wrapper{background:var(--navy);color:var(--ice);border:1px solid var(--line-strong);border-radius:14px;box-shadow:0 20px 50px -20px #000;}
+  .leaflet-popup-tip{background:var(--navy);}
+  .leaflet-popup-content{margin:12px 14px;font:13.5px/1.5 'Manrope',sans-serif;min-width:230px}
+  .leaflet-container a.leaflet-popup-close-button{color:var(--slate-light)}
+  .pp-k{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+  .pp-n{font-family:'Oswald',sans-serif;font-size:17px;line-height:1.2;margin:2px 0 6px}
+  .pp-f{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--slate-light);font-size:12.5px}
+  .pp-f b{color:var(--ice)}
+  .pp-who{margin-top:8px;padding:8px 10px;border-radius:9px;background:rgba(255,255,255,.04);font-size:12.5px}
+  .pp-who b{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--slate);margin-bottom:2px}
+  .pp-vac{margin-top:6px;font-size:12.5px;color:var(--green);font-weight:700}
+  .pp-btn{display:block;margin-top:10px;text-align:center;padding:9px 10px;border-radius:9px;background:var(--orange);color:#10131a !important;font-weight:800;text-decoration:none}
+  .leaflet-control-attribution{background:rgba(11,22,34,.75)!important;color:var(--slate)!important;font-size:10.5px!important}
+  .leaflet-control-attribution a{color:var(--slate-light)!important}
+  .leaflet-control-zoom a{background:var(--navy)!important;color:var(--ice)!important;border-color:var(--line-strong)!important}
+  .leaflet-tile-pane{filter:invert(1) hue-rotate(185deg) brightness(.85) contrast(.9) saturate(.6);}
+
+  @media(max-width:980px){.om-grid{grid-template-columns:1fr}.om-mapbox{min-height:520px}}
+  @media(max-width:600px){.wrap{padding:0 16px}.om{padding:50px 0 60px}.om-mapbox{min-height:460px}
+    .om-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;right:0;padding-right:12px}.om-bar::-webkit-scrollbar{display:none}
+    .om-chip,.om-sel{flex:none}.om-legend{display:none}.om-mapbox.pp-open .om-bar{opacity:0;pointer-events:none}.om-sel{margin-left:0}.om-stat{min-width:0;flex:1 1 40%}}
+
+</style>
+<script src="/assets/cookie-consent.js"></script>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HNY3HQFENK"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-HNY3HQFENK');
+</script>
+<!-- Microsoft Clarity -->
+<script>
+(function(c,l,a,r,i,t,y){
+c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "xu5r0anx2y");
+</script>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="/" class="logo" aria-label="FIFO Route — на главную"><svg class="mark" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="fr-g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ff7a2e"/><stop offset="100%" stop-color="#e2611a"/></linearGradient></defs><rect width="512" height="512" rx="105" fill="url(#fr-g)"/><text x="50%" y="55%" font-family="'Oswald','Arial Black',sans-serif" font-size="210" font-weight="800" fill="#0b1622" dominant-baseline="middle" text-anchor="middle" letter-spacing="-5">FR</text></svg>FIFO<span class="accent">Route</span></a>
+    <a href="/" class="back">← На главную</a>
+  </div>
+</header>
+
+<main style="max-width:none;padding:0">
+<section class="om">
+  <div class="wrap">
+    <div class="om-head">
+      <span class="eyebrow">Карта вахты</span>
+      <h1>Где в Европе работают, строят и планируют <span>ветропарки и платформы</span></h1>
+      <p>Каждая точка — объект, где нужны механики, электрики, сварщики и техники. Нажмите на точку: что это за объект, кто там нужен и сколько вакансий в этой стране мы нашли за 2 недели.</p>
+    </div>
+    <div class="om-stats" id="stats"></div>
+
+    <div class="om-grid">
+      <div class="om-mapbox">
+        <div id="map" role="region" aria-label="Карта офшорных ветропарков и платформ"></div>
+        <div class="om-bar" id="bar"></div>
+        <div class="om-legend">Размер точки ветропарка — мощность</div>
+      </div>
+      <aside class="om-side">
+        <div class="om-card">
+          <h3>Вакансии по странам<small>радар FIFO Route · последние 14 дней</small></h3>
+          <div id="vac"></div>
+          <p class="om-muted">Нажмите на страну — карта покажет её объекты.</p>
+        </div>
+        <div class="om-card">
+          <h3>Подойдёт ли ваш опыт?</h3>
+          <p style="font-size:13.5px;color:var(--slate-light);margin-bottom:12px">Напишите боту профессию и стаж — подскажем, на какие объекты реально выйти с вашим паспортом.</p>
+          <a class="om-cta" href="https://t.me/fiforoute_support_bot?start=map" target="_blank" rel="noopener">Спросить в Telegram →</a>
+          <p class="om-muted">Визу и работу не гарантирует никто — решение за работодателем и миграционной службой.</p>
+        </div>
+      </aside>
+    </div>
+    <p class="om-attr" id="attr"></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <span>© 2026 FIFO Route</span>
+    <span><a href="/">Главная</a> · <a href="/pakety/">Пакеты</a> · <a href="/o-proekte/">О проекте</a> · <a href="/blog/">Блог</a> · <a href="/terms.html">Условия</a> · <a href="https://t.me/fiforoute_support_bot" target="_blank" rel="noopener">Telegram-поддержка</a></span>
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(async function(){
+  const D = await (await fetch("/karta/offshore_map.json")).json();
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const fmt = n => n==null ? "—" : n.toLocaleString("ru-RU");
+  const LAYERS = [
+    {id:"w_work", k:"w", s:"work", label:"Ветропарки работают", color:"#2bd9a3", on:true},
+    {id:"w_build", k:"w", s:"build", label:"Строятся", color:"#ff7a2e", on:true},
+    {id:"w_plan", k:"w", s:"plan", label:"В планах", color:"#58a6ff", on:false},
+    {id:"p", k:"p", s:null, label:"Нефть и газ: платформы", color:"#ffc24a", on:true},
+  ];
+  const WHO = {
+    w_work: "техники ВЭУ (сервис), электрики HV, механики-гидравлики, специалисты по лопастям",
+    w_build: "монтажники, такелажники и стропальщики, сварщики, электрики, крановщики",
+    w_plan: "пока проект: через 1–3 года понадобятся монтажники и сервисные техники",
+    p: "механики, электрики, сварщики, риггеры, операторы — с BOSIET и медкомиссией",
+  };
+  const T = D.totals;
+  document.getElementById("stats").innerHTML = [
+    [T.wind_work, "ветропарков работают"], [T.wind_build, "строятся сейчас"], [T.wind_plan, "в планах"],
+    [T.platforms, "нефтегазовых платформ"], [(T.mw_work/1000).toFixed(1).replace(".",",")+" ГВт", "мощность в работе"]]
+    .map(([v,l]) => `<div class="om-stat"><b>${typeof v==="number"?fmt(v):v}</b><span>${l}</span></div>`).join("");
+  document.getElementById("attr").innerHTML = esc(D.attribution) + ` Обновлено: ${esc(D.updated)}. Подробная коммерческая карта всех проектов: <a href="https://map.tgs4c.com/offshorewind/" target="_blank" rel="noopener">4C Offshore</a>.`;
+
+  const map = L.map("map", {preferCanvas:true, zoomControl:false, worldCopyJump:false}).setView([56, 6], 4);
+  L.control.zoom({position:"bottomright"}).addTo(map);
+  const box = document.querySelector(".om-mapbox");
+  map.on("popupopen", () => box.classList.add("pp-open")); map.on("popupclose", () => box.classList.remove("pp-open"));
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 12, minZoom: 3,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · данные объектов: <a href="https://emodnet.ec.europa.eu/">EMODnet</a> (CC BY 4.0)'}).addTo(map);
+
+  const vac = D.vacancies || {};
+  const groups = {}, all = [];
+  const radius = x => x.k === "p" ? 3.2 : Math.max(4, Math.min(13, 3 + Math.sqrt((x.mw || 50) / 18)));
+  LAYERS.forEach(Lr => groups[Lr.id] = L.layerGroup());
+  const pick = x => x.k === "p" ? "p" : "w_" + x.s;
+  function popup(x){
+    const id = pick(x), Lr = LAYERS.find(l => l.id === id), v = vac[x.c];
+    const facts = x.k === "w"
+      ? [x.mw ? `<span><b>${fmt(x.mw)}</b> МВт</span>` : "", x.t ? `<span><b>${x.t}</b> турбин</span>` : "", x.y ? `<span>с <b>${esc(x.y)}</b></span>` : "", x.f ? `<span><b>плавучий</b></span>` : ""]
+      : [x.pr ? `<span>добыча: <b>${esc(x.pr)}</b></span>` : "", x.op ? `<span>оператор: <b>${esc(x.op)}</b></span>` : "", x.s === "build" ? "<span><b>строится</b></span>" : ""];
+    const vv = v ? (v.wind + v.oil_gas) : 0;
+    return `<div class="pp-k" style="color:${Lr.color}">${esc(Lr.label)}</div><div class="pp-n">${esc(x.n || "Объект без названия")}</div>
+      <div class="pp-f"><span>${esc(x.c || "")}</span>${facts.join("")}</div>
+      <div class="pp-who"><b>Кто нужен на таких объектах</b>${WHO[id]}</div>
+      ${vv ? `<div class="pp-vac">● ${vv} ${vv===1?"вакансия":vv<5?"вакансии":"вакансий"} в стране за 2 недели (наш радар)</div>` : ""}
+      <a class="pp-btn" href="https://t.me/fiforoute_support_bot?start=map" target="_blank" rel="noopener">Подойдёт ли мой опыт? →</a>`;
+  }
+  [...D.platforms, ...D.wind].forEach(x => {
+    const id = pick(x), Lr = LAYERS.find(l => l.id === id);
+    const m = L.circleMarker(x.ll, {radius: radius(x), color: Lr.color, weight: x.k==="p"?0.5:1.2, fillColor: Lr.color,
+      fillOpacity: x.k==="p" ? .55 : .75, opacity: .9}).bindPopup(() => popup(x), {maxWidth: 290, autoPanPaddingTopLeft: L.point(12, 64), autoPanPaddingBottomRight: L.point(12, 24)});
+    m._x = x; groups[id].addLayer(m); all.push(m);
+  });
+  LAYERS.forEach(Lr => { if (Lr.on) groups[Lr.id].addTo(map); });
+
+  const countries = [...new Set([...D.wind, ...D.platforms].map(x => x.c).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ru"));
+  const count = id => (id==="p" ? D.platforms : D.wind.filter(x => "w_"+x.s === id)).length;
+  const bar = document.getElementById("bar");
+  bar.innerHTML = LAYERS.map(Lr => `<button class="om-chip ${Lr.on?"":"off"}" data-l="${Lr.id}" aria-pressed="${Lr.on}"><i style="background:${Lr.color}"></i>${Lr.label}<span class="n">${count(Lr.id)}</span></button>`).join("")
+    + `<select class="om-sel" id="cty" aria-label="Страна"><option value="">Вся Европа</option>${countries.map(c=>`<option>${esc(c)}</option>`).join("")}</select>`;
+  bar.querySelectorAll("[data-l]").forEach(b => b.onclick = () => {
+    const g = groups[b.dataset.l], on = map.hasLayer(g);
+    on ? map.removeLayer(g) : g.addTo(map); b.classList.toggle("off", on); b.setAttribute("aria-pressed", String(!on));
+  });
+  function focusCountry(c){
+    document.getElementById("cty").value = c;
+    if (!c){ map.setView([56, 6], 4); return; }
+    const pts = all.filter(m => m._x.c === c).map(m => m.getLatLng());
+    if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.25), {maxZoom: 7});
+  }
+  document.getElementById("cty").onchange = e => focusCountry(e.target.value);
+
+  const onMap = new Set([...D.wind, ...D.platforms].map(x => x.c));
+  const allVac = Object.entries(vac).map(([c,v]) => [c, v.wind + v.oil_gas, v]).sort((a,b) => b[1]-a[1]);
+  const vacRows = allVac.filter(r => onMap.has(r[0])).slice(0, 8);
+  const outside = allVac.filter(r => !onMap.has(r[0])).slice(0, 4);
+  document.getElementById("vac").innerHTML = vacRows.map(([c,n,v]) => {
+    const objs = [...D.wind, ...D.platforms].filter(x => x.c === c && x.s !== "plan").length;
+    return `<div class="om-c" data-c="${esc(c)}"><span>${esc(c)}</span><b>${n}</b><small>${v.wind?`ветер ${v.wind}`:""}${v.wind&&v.oil_gas?" · ":""}${v.oil_gas?`нефть/газ ${v.oil_gas}`:""}${objs?` · объектов на карте: ${objs}`:""}</small></div>`;
+  }).join("") + (outside.length ? `<p class="om-muted">За пределами Европы: ${outside.map(([c,n]) => `${esc(c)} ${n}`).join(" · ")}</p>` : "")
+    || '<div class="om-muted">Нет данных</div>';
+  document.querySelectorAll(".om-c").forEach(r => r.onclick = () => { focusCountry(r.dataset.c); document.getElementById("map").scrollIntoView({behavior:"smooth", block:"center"}); });
+})();
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href*="t.me"]');
+    if (a && typeof gtag === 'function') gtag('event','telegram_click',{link_url:a.href, source:'karta'});
+  });
+});
+</script>
+</body>
+</html>

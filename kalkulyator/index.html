@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Калькулятор вахты: сколько платят и сколько дней дома | FIFO Route</title>
+<meta name="description" content="Калькулятор вахты: ориентировочные ставки на ветряках, платформах и в офшоре по 14 профессиям, сколько дней в году вы дома при графике 2/2, 3/3, 4/4 и какие сертификаты нужны в начале.">
+<link rel="canonical" href="https://fiforoute.work/kalkulyator/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Калькулятор вахты: сколько платят и сколько дней в году дома">
+<meta property="og:description" content="Калькулятор вахты: ориентировочные ставки на ветряках, платформах и в офшоре по 14 профессиям, сколько дней в году вы дома при графике 2/2, 3/3, 4/4 и какие сертификаты нужны в начале.">
+<meta property="og:url" content="https://fiforoute.work/kalkulyator/">
+<meta property="og:image" content="https://fiforoute.work/assets/og-banner.jpg">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="FIFO Route">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/FR.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0b1622">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Калькулятор вахты","url":"https://fiforoute.work/kalkulyator/",
+ "applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"ru","description":"Калькулятор вахты: ориентировочные ставки на ветряках, платформах и в офшоре по 14 профессиям, сколько дней в году вы дома при графике 2/2, 3/3, 4/4 и какие сертификаты нужны в начале.",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},
+ "publisher":{"@type":"Organization","name":"FIFO Route","url":"https://fiforoute.work/"}}
+</script>
+<style>
+  :root{
+    --navy-deep:#0b1622; --navy:#101e2e; --navy-soft:#16283c;
+    --slate:#5c7187; --slate-light:#9fb0c2; --ice:#eef3f8;
+    --orange:#ff7a2e; --orange-deep:#e2611a; --green:#2bd9a3;
+    --line:rgba(255,255,255,0.08); --line-strong:rgba(255,255,255,0.14);
+    --orange-glow:rgba(255,122,46,.55);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Manrope',sans-serif;background:var(--navy-deep);color:var(--ice);
+    line-height:1.7;-webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(ellipse at 80% -5%, rgba(255,122,46,0.10), transparent 55%);
+  }
+  a{color:var(--orange);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  header{position:sticky;top:0;z-index:50;background:rgba(11,22,34,0.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
+  .nav{max-width:900px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;}
+  .logo{display:flex;align-items:center;gap:11px;font-family:'Oswald',sans-serif;font-weight:700;font-size:21px;letter-spacing:0.02em;color:var(--ice);flex-shrink:0;}
+  .logo:hover{text-decoration:none;}
+  .logo span.accent{color:var(--orange);}
+  .logo .mark{width:38px;height:38px;flex-shrink:0;filter:drop-shadow(0 4px 12px rgba(255,122,46,0.35));}
+  .nav .back{font-family:'Manrope';font-size:14px;color:var(--slate-light);font-weight:600;}
+  footer{border-top:1px solid var(--line);margin-top:40px;}
+  .foot-inner{max-width:820px;margin:0 auto;padding:34px 24px;display:flex;justify-content:space-between;
+    align-items:center;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--slate);}
+  .foot-inner a{color:var(--slate-light);}
+
+  :root{--navy-deep:#0b1622;--navy:#101e2e;--navy-soft:#16283c;--slate:#8094a9;--slate-light:#9fb0c2;--ice:#eef3f8;
+    --orange:#ff7a2e;--orange-deep:#e2611a;--orange-glow:rgba(255,122,46,0.55);--green:#2bd9a3;--blue:#58a6ff;--amber:#ffc24a;
+    --line:rgba(255,255,255,0.08);--line-strong:rgba(255,255,255,0.14);--radius:18px;}
+  body{font-family:'Manrope',sans-serif;background:var(--navy-deep);color:var(--ice);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  button,select{font:inherit;color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+  .eyebrow{display:inline-flex;align-items:center;gap:12px;font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:0.18em;text-transform:uppercase;color:var(--orange);font-weight:600;margin-bottom:16px;}
+  .eyebrow::before{content:"";width:28px;height:2px;background:linear-gradient(90deg,var(--orange),transparent);}
+  h1{font-family:'Oswald',sans-serif;text-transform:uppercase;line-height:1.12;font-size:clamp(30px,4.2vw,46px);margin-bottom:14px;}
+  h1 span{color:var(--orange);}
+  .cv{padding:70px 0 80px;}
+  .cv-head{max-width:760px;margin-bottom:28px;}
+  .cv-head p{color:var(--slate-light);font-size:16.5px;}
+
+  .cv-grid{display:grid;grid-template-columns:380px 1fr;gap:18px;align-items:start;}
+  .cv-grid > *,.cv-out > *,.cv-2 > *{min-width:0}
+  /* ievade */
+  .cv-in{background:linear-gradient(160deg,var(--navy-soft),var(--navy));border:1px solid var(--line-strong);border-radius:var(--radius);padding:20px;position:sticky;top:20px;}
+  .cv-step{margin-bottom:18px;}
+  .cv-step:last-child{margin-bottom:0}
+  .cv-lbl{display:flex;align-items:center;gap:10px;font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:13.5px;margin-bottom:10px;}
+  .cv-lbl i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--orange);color:#10131a;display:grid;place-items:center;font-size:12.5px;}
+  .cv-grp{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);font-weight:800;margin:10px 0 6px;}
+  .cv-roles{display:flex;flex-direction:column;gap:6px;max-height:360px;overflow:auto;padding-right:4px;scrollbar-width:thin;}
+  .cv-role{text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:10px;padding:9px 12px;cursor:pointer;transition:.15s;font-size:14px;font-weight:700;display:flex;justify-content:space-between;gap:10px;align-items:center}
+  .cv-role small{display:block;font-weight:500;font-size:12px;color:var(--slate-light)}
+  .cv-role em{font-style:normal;font-size:12px;color:var(--slate);white-space:nowrap;font-weight:700}
+  .cv-role:hover{border-color:var(--line-strong)}
+  .cv-role.on{border-color:var(--orange);background:rgba(255,122,46,.1)}
+  .cv-role.on em{color:var(--orange)}
+  .cv-rot{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;}
+  .cv-rot button{border:1px solid var(--line-strong);background:rgba(255,255,255,.03);border-radius:10px;padding:9px 0;font-family:'Oswald',sans-serif;font-size:16px;cursor:pointer;transition:.15s}
+  .cv-rot button.on{background:var(--orange);border-color:var(--orange);color:#10131a}
+  .cv-rot-n{font-size:12px;color:var(--slate);margin-top:6px}
+
+  /* rezultāts */
+  .cv-out{display:grid;gap:14px;}
+  .cv-card{background:var(--navy);border:1px solid var(--line-strong);border-radius:var(--radius);padding:20px 22px;}
+  .cv-big{position:relative;overflow:hidden;border-color:rgba(255,122,46,.45);box-shadow:0 30px 70px -40px var(--orange-glow);}
+  .cv-big .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--slate-light);font-weight:800}
+  .cv-big .role{font-family:'Oswald',sans-serif;font-size:22px;text-transform:uppercase;margin:4px 0 2px}
+  .cv-big .where{font-size:13.5px;color:var(--slate-light)}
+  .cv-sum{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+  .cv-sum b{font-family:'Oswald',sans-serif;font-size:clamp(40px,6vw,58px);line-height:1;background:linear-gradient(120deg,var(--orange) 50%,#ffb37e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .cv-sum span{font-size:15px;color:var(--slate-light)}
+  .cv-basis{display:inline-block;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:99px;margin-left:4px}
+  .b-net{background:rgba(43,217,163,.14);color:var(--green)} .b-gross{background:rgba(255,194,74,.14);color:var(--amber)} .b-day{background:rgba(88,166,255,.14);color:var(--blue)}
+  .cv-range{position:relative;height:10px;border-radius:6px;background:rgba(255,255,255,.06);margin:14px 0 6px}
+  .cv-range i{position:absolute;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,var(--orange-deep),var(--orange));transition:left .4s ease,width .4s ease}
+  .cv-scale{display:flex;justify-content:space-between;font-size:11.5px;color:var(--slate)}
+  .cv-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:13.5px;color:var(--slate-light)}
+  .cv-meta b{color:var(--ice)}
+  .cv-extra{margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.04);font-size:13.5px}
+  .cv-extra b{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--slate);margin-bottom:2px}
+
+  .cv-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .cv-h{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:15px;letter-spacing:.04em;margin-bottom:12px}
+  .cv-donut{display:flex;align-items:center;gap:18px}
+  .cv-donut svg{flex:none;width:120px;height:120px;transform:rotate(-90deg)}
+  .cv-donut circle{fill:none;stroke-width:14}
+  .cv-donut .bg{stroke:rgba(255,255,255,.08)}
+  .cv-donut .fg{stroke:var(--green);stroke-linecap:round;transition:stroke-dasharray .5s ease}
+  .cv-donut b{font-family:'Oswald',sans-serif;font-size:34px;line-height:1;color:var(--green)}
+  .cv-donut p{font-size:13px;color:var(--slate-light);margin-top:4px}
+  .cv-certs{list-style:none;display:grid;gap:8px}
+  .cv-certs li{display:flex;gap:10px;font-size:13.5px}
+  .cv-certs li::before{content:"✓";flex:none;width:20px;height:20px;border-radius:6px;background:rgba(255,122,46,.15);color:var(--orange);display:grid;place-items:center;font-size:12px;font-weight:800}
+  .cv-certs small{display:block;color:var(--slate);font-size:12px}
+  .cv-pay{margin-top:12px;padding:10px 12px;border-radius:10px;border:1px dashed rgba(43,217,163,.4);font-size:13.5px}
+  .cv-pay b{color:var(--green)}
+
+  .cv-cta{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;background:linear-gradient(135deg,rgba(255,122,46,.16),rgba(255,122,46,.04));border:1px solid rgba(255,122,46,.45);border-radius:var(--radius);padding:18px 20px}
+  .cv-cta b{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:17px;display:block}
+  .cv-cta p{font-size:13.5px;color:var(--slate-light)}
+  .cv-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 18px;border-radius:11px;font-family:'Oswald',sans-serif;font-size:14.5px;letter-spacing:.05em;text-transform:uppercase;font-weight:600;text-decoration:none;cursor:pointer;border:0}
+  .btn-primary{background:linear-gradient(135deg,var(--orange),var(--orange-deep));color:#10131a;box-shadow:0 10px 30px -10px var(--orange-glow)}
+  .btn-ghost{background:rgba(255,255,255,.04);border:1px solid var(--line-strong);color:var(--ice)}
+  .cv-note{font-size:12.5px;color:var(--slate);margin-top:4px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--green);color:#082018;font-weight:800;padding:10px 18px;border-radius:10px;opacity:0;transition:.25s;z-index:40}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media(max-width:980px){.cv-grid{grid-template-columns:1fr}.cv-in{position:static}.cv-roles{max-height:none;flex-direction:row;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+    .cv-roles::-webkit-scrollbar{display:none}.cv-role{flex:0 0 200px;flex-direction:column;align-items:flex-start;gap:4px}.cv-role em{color:var(--orange)}.cv-grp{display:none}}
+  @media(max-width:620px){.wrap{padding:0 16px}.cv{padding:50px 0 60px}.cv-2{grid-template-columns:1fr}.cv-cta{grid-template-columns:1fr}.cv-btns{justify-content:stretch}.cv-btns .btn{flex:1}
+    .cv-rot{grid-template-columns:repeat(5,1fr)}.cv-role{flex-basis:200px}}
+
+</style>
+<script src="/assets/cookie-consent.js"></script>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HNY3HQFENK"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-HNY3HQFENK');
+</script>
+<!-- Microsoft Clarity -->
+<script>
+(function(c,l,a,r,i,t,y){
+c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "xu5r0anx2y");
+</script>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="/" class="logo" aria-label="FIFO Route — на главную"><svg class="mark" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="fr-g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ff7a2e"/><stop offset="100%" stop-color="#e2611a"/></linearGradient></defs><rect width="512" height="512" rx="105" fill="url(#fr-g)"/><text x="50%" y="55%" font-family="'Oswald','Arial Black',sans-serif" font-size="210" font-weight="800" fill="#0b1622" dominant-baseline="middle" text-anchor="middle" letter-spacing="-5">FR</text></svg>FIFO<span class="accent">Route</span></a>
+    <a href="/" class="back">← На главную</a>
+  </div>
+</header>
+
+<main>
+<section class="cv">
+  <div class="wrap">
+    <div class="cv-head">
+      <span class="eyebrow">Калькулятор вахты</span>
+      <h1>Сколько платят и <span>сколько дней в году вы дома</span></h1>
+      <p>Выберите профессию и график — покажем ориентировочную ставку, сколько дней в году вы будете дома и какие сертификаты нужны в начале.</p>
+    </div>
+
+    <div class="cv-grid">
+      <div class="cv-in">
+        <div class="cv-step"><div class="cv-lbl"><i>1</i>Ваша профессия на вахте</div><div class="cv-roles" id="roles"></div></div>
+        <div class="cv-step"><div class="cv-lbl"><i>2</i>График (недели работа / дома)</div><div class="cv-rot" id="rot"></div><div class="cv-rot-n" id="rotn"></div></div>
+      </div>
+
+      <div class="cv-out">
+        <div class="cv-card cv-big">
+          <div class="k">Ориентир по рынку</div>
+          <div class="role" id="r_role"></div><div class="where" id="r_where"></div>
+          <div class="cv-sum"><b id="r_sum"></b><span id="r_unit"></span></div>
+          <div class="cv-range"><i id="r_bar"></i></div>
+          <div class="cv-scale"><span>2 500 €</span><span>в месяц</span><span>10 000 €</span></div>
+          <div class="cv-meta" id="r_meta"></div>
+          <div class="cv-extra" id="r_extra"></div>
+        </div>
+
+        <div class="cv-2">
+          <div class="cv-card"><div class="cv-h">Дома за год</div>
+            <div class="cv-donut"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" id="d_fg" cx="60" cy="60" r="50" stroke-dasharray="0 314"/></svg>
+              <div><b id="d_home"></b><p id="d_txt"></p></div></div>
+          </div>
+          <div class="cv-card"><div class="cv-h">С чего начать</div><ul class="cv-certs" id="certs"></ul><div class="cv-pay" id="pay" hidden></div></div>
+        </div>
+
+        <div class="cv-cta">
+          <div><b>Подходит ли ваш опыт под эту ставку?</b><p>Напишите боту профессию, стаж и паспорт — бесплатно подскажем, с чего начать именно вам.</p></div>
+          <div class="cv-btns"><a class="btn btn-primary" id="cta" href="https://t.me/fiforoute_support_bot?start=calc" target="_blank" rel="noopener">Спросить в Telegram →</a>
+            <button class="btn btn-ghost" id="share" type="button">Поделиться</button></div>
+        </div>
+        <p class="cv-note">Это ориентиры по рынку, а не обещание: ставку называет работодатель, и она зависит от страны, опыта и сертификатов. Визу и трудоустройство не гарантирует никто. Данные обновлены: <span id="upd"></span>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <span>© 2026 FIFO Route</span>
+    <span><a href="/">Главная</a> · <a href="/pakety/">Пакеты</a> · <a href="/o-proekte/">О проекте</a> · <a href="/blog/">Блог</a> · <a href="/terms.html">Условия</a> · <a href="https://t.me/fiforoute_support_bot" target="_blank" rel="noopener">Telegram-поддержка</a></span>
+  </div>
+</footer>
+<div class="toast" id="toast">Ссылка скопирована</div>
+
+<script>
+(async function(){
+  const D = await (await fetch("/kalkulyator/rates.json")).json();
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const fmt = n => n.toLocaleString("ru-RU");
+  const plural = (n, f) => { const a = n % 100, b = n % 10; return f[(a > 10 && a < 20) ? 2 : b === 1 ? 0 : (b >= 2 && b <= 4) ? 1 : 2]; };
+  const DAYS = ["день", "дня", "дней"];
+  const GROUPS = [
+    ["Ветряки: сервис и ремонт", ["wtg_junior_onshore","wtg_mechanical_tech","wtg_electrician_rope","wtg_offshore_om","wtg_senior_offshore","troubleshooter","commissioning_tech","heavy_lift"]],
+    ["Лопасти и высота (IRATA)", ["blade_repair_tech","blade_repair_supervisor"]],
+    ["Стройка ветропарков", ["installation_tech"]],
+    ["Нефть, газ и суда", ["pipe_welder_6g","vessel_mechanic","scaffolder"]],
+  ];
+  const BST = "GWO BST — базовый курс безопасности: ~5 дней, действует 2 года";
+  const CERTS = {
+    wind: [[BST, "ориентировочно 500–770 € в Польше и Прибалтике"]],
+    windSea: [[BST, "ориентировочно 500–770 € в Польше и Прибалтике"], ["Модуль Sea Survival — для работы в море", "добавляется к BST"]],
+    rope: [[BST, "ориентировочно 500–770 € в Польше и Прибалтике"], ["IRATA — промальп, уровень по должности", "L1 для старта, L3 — для супервайзера"]],
+    weld: [["Аттестация сварщика по ISO 9606 — процесс и положение (6G)", "без неё на объект не допускают"], ["Для платформ: BOSIET + оффшорная медкомиссия", "цена сильно зависит от страны"]],
+    sea: [["Оффшорное обучение безопасности: на платформах — BOSIET", "цена сильно зависит от страны"], ["Оффшорная медкомиссия", "в Северном море обычно по стандарту OEUK"]],
+    scaff: [["Подтверждённый опыт с системами лесов (Cuplok, Layher)", "в резюме — с названиями систем"], ["Допуск к работе на высоте", "требования зависят от страны и объекта"]],
+    build: [[BST, "ориентировочно 500–770 € в Польше и Прибалтике"], ["Допуск стропальщика / такелажника", "часто спрашивают на монтаже"]],
+  };
+  const CERT_OF = {wtg_junior_onshore:"wind", wtg_mechanical_tech:"wind", troubleshooter:"wind", commissioning_tech:"wind", heavy_lift:"build",
+    wtg_offshore_om:"windSea", wtg_senior_offshore:"windSea", wtg_electrician_rope:"rope", blade_repair_tech:"rope", blade_repair_supervisor:"rope",
+    installation_tech:"build", pipe_welder_6g:"weld", vessel_mechanic:"sea", scaffolder:"scaff"};
+  const ROT = [["2/2",2,2],["3/3",3,3],["4/4",4,4],["2/3",2,3],["2/4",2,4]];
+  const byId = Object.fromEntries(D.rates.map(r => [r.id, r]));
+  const p = new URLSearchParams(location.hash.slice(1));
+  let role = byId[p.get("r")] ? p.get("r") : "wtg_junior_onshore", rot = ROT.find(x => x[0] === p.get("g")) ? p.get("g") : "3/3";
+  $("#upd").textContent = D.updated.split("-").reverse().join(".");
+
+  $("#roles").innerHTML = GROUPS.map(([g, ids]) => `<div class="cv-grp">${g}</div>` + ids.filter(i => byId[i]).map(i => {
+    const r = byId[i]; return `<button class="cv-role" data-r="${i}" type="button"><span>${esc(r.role)}<small>${esc(r.where)}</small></span><em>${fmt(r.monthly_eur[0])}–${fmt(r.monthly_eur[1])} €</em></button>`;
+  }).join("")).join("");
+  $("#rot").innerHTML = ROT.map(([k]) => `<button type="button" data-g="${k}">${k}</button>`).join("");
+
+  function render(){
+    const r = byId[role], [, on, off] = ROT.find(x => x[0] === rot);
+    document.querySelectorAll(".cv-role").forEach(b => b.classList.toggle("on", b.dataset.r === role));
+    document.querySelectorAll("#rot button").forEach(b => b.classList.toggle("on", b.dataset.g === rot));
+    const [lo, hi] = r.monthly_eur;
+    const basis = r.basis === "gross" ? ['b-gross', "до налогов"] : r.basis === "fixed_day" ? ['b-day', "фикс. ставка в день"] : ['b-net', "на руки"];
+    $("#r_role").textContent = r.role; $("#r_where").textContent = r.where;
+    $("#r_sum").textContent = `${fmt(lo)}–${fmt(hi)} €`;
+    $("#r_unit").innerHTML = `в месяц, ориентировочно <span class="cv-basis ${basis[0]}">${basis[1]}</span>`;
+    const L = 2500, H = 10000, pos = v => Math.max(0, Math.min(100, (v - L) / (H - L) * 100));
+    $("#r_bar").style.left = pos(lo) + "%"; $("#r_bar").style.width = Math.max(3, pos(hi) - pos(lo)) + "%";
+    $("#r_meta").innerHTML = (r.hourly_eur ? `<span>Ставка: <b>${r.hourly_eur[0]}–${r.hourly_eur[1]} € / час</b></span>` : "")
+      + (r.daily_eur ? `<span>Ставка: <b>${r.daily_eur[0]}–${r.daily_eur[1]} € / день</b></span>` : "");
+    $("#r_extra").innerHTML = r.extras ? `<b>Что ещё бывает</b>${esc(r.extras)}` : "";
+    const home = Math.round(365 * off / (on + off));
+    $("#d_home").textContent = home + " " + plural(home, DAYS);
+    $("#d_txt").textContent = `при графике ${on}/${off}: ${on} нед. на объекте, ${off} нед. дома (≈${365 - home} ${plural(365 - home, DAYS)} на объекте в году)`;
+    $("#d_fg").setAttribute("stroke-dasharray", `${(home / 365) * 314} 314`);
+    $("#rotn").textContent = "Пример графика — точный график указывает работодатель в вакансии";
+    $("#certs").innerHTML = (CERTS[CERT_OF[role]] || []).map(([t, s]) => `<li><span>${esc(t)}<small>${esc(s)}</small></span></li>`).join("");
+    const bst = ["wind","windSea","rope","build"].includes(CERT_OF[role]);
+    const pay = $("#pay");
+    if (bst){  // cik darba dienās atmaksājas BST (500–770 €) pie šīs mēneša likmes (~21 darba diena)
+      const fast = Math.max(1, Math.ceil(500 / (hi / 21))), slow = Math.ceil(770 / (lo / 21));
+      pay.hidden = false; pay.innerHTML = `Курс GWO BST окупается ориентировочно за <b>${fast}–${slow} ${plural(slow, ["рабочий день", "рабочих дня", "рабочих дней"])}</b> при этой ставке.`;
+    } else pay.hidden = true;
+    $("#cta").href = "https://t.me/fiforoute_support_bot?start=calc_" + role.slice(0, 20);
+    history.replaceState(null, "", "#r=" + role + "&g=" + rot);
+  }
+  $("#roles").onclick = e => { const b = e.target.closest("[data-r]"); if (b){ role = b.dataset.r; render(); } };
+  $("#rot").onclick = e => { const b = e.target.closest("[data-g]"); if (b){ rot = b.dataset.g; render(); } };
+  $("#share").onclick = async () => {
+    const url = location.href, txt = "Калькулятор вахты: сколько платят и сколько дней в году дома";
+    try { if (navigator.share) { await navigator.share({title: txt, url}); return; } await navigator.clipboard.writeText(url);
+      const t = $("#toast"); t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 1500); } catch(e) {}
+  };
+  render();
+  const sel = document.querySelector(".cv-role.on");  // kopīgotā saite: izvēlētā profesija redzama arī telefonā
+  if (sel && sel.parentElement.scrollWidth > sel.parentElement.clientWidth) sel.parentElement.scrollLeft = sel.offsetLeft - 8;
+})();
+</script>
+<script>
+document.addEventListener('click', function(e){
+  var a = e.target.closest && e.target.closest('a[href*="t.me"]');
+  if (a && typeof gtag === 'function') gtag('event','telegram_click',{link_url:a.href, source:'kalkulyator'});
+  var s = e.target.closest && e.target.closest('#share');
+  if (s && typeof gtag === 'function') gtag('event','share',{method:'calc', content_type:'kalkulyator'});
+});
+</script>
+</body>
+</html>
