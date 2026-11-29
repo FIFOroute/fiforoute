@@ -735,23 +735,57 @@
   .comm-card p{color:var(--slate-light);font-size:14px;margin-bottom:22px;flex-grow:1;}
   .comm-card .btn{padding:13px 20px;font-size:13px;}
 
-  /* ===== PROCESS ===== */
+  /* ===== PROCESS — «maršruts uz objektu» (29.11) ===== */
   .process{background:var(--navy);position:relative;overflow:hidden;}
-  .process-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;position:relative;}
-  .process-grid::before{
-    content:"";position:absolute;top:20px;left:6%;right:6%;height:0;
-    border-top:2px dashed rgba(255,122,46,0.3);z-index:0;
+  .process::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 85% 10%,rgba(255,122,46,0.08),transparent 50%);}
+  .process .section-head p{margin-top:-4px;}
+  .pr-rt{position:relative;display:grid;grid-template-columns:repeat(5,1fr) 1.15fr;gap:18px;z-index:1;}
+  .pr-track,.pr-fill{position:absolute;top:31px;left:32px;height:3px;border-radius:3px;}
+  .pr-track{right:12%;background:repeating-linear-gradient(90deg,rgba(255,122,46,0.35) 0 8px,transparent 8px 16px);}
+  .pr-fill{width:0;max-width:calc(88% - 32px);background:linear-gradient(90deg,var(--orange-deep),var(--orange));box-shadow:0 0 18px var(--orange-glow);transition:width .25s linear;}
+  .pr-st{position:relative;display:flex;flex-direction:column;gap:12px;opacity:.55;transition:opacity .4s ease;}
+  .pr-st.on{opacity:1;}
+  .pr-ico{position:relative;z-index:1;width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;
+    background:var(--navy-soft);border:1px solid var(--line-strong);color:var(--slate-light);transition:all .4s ease;}
+  .pr-ico svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .pr-ico .n{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;background:var(--navy);border:1px solid var(--line-strong);
+    font-family:'Oswald',sans-serif;font-size:12px;display:flex;align-items:center;justify-content:center;color:var(--slate-light);transition:all .4s;}
+  .pr-st.on .pr-ico{background:linear-gradient(135deg,var(--orange),var(--orange-deep));color:#10131a;border-color:transparent;box-shadow:0 14px 34px -10px var(--orange-glow);transform:translateY(-3px);}
+  .pr-st.on .pr-ico .n{background:var(--ice);color:#10131a;border-color:transparent;}
+  .pr-st h4{font-size:16.5px;font-family:'Manrope',sans-serif;text-transform:none;font-weight:700;letter-spacing:0;}
+  .pr-st p{font-size:13.5px;color:var(--slate-light);}
+  .pr-who{display:flex;gap:6px;flex-wrap:wrap;}
+  .pr-who span{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:6px;}
+  .pr-who .we{background:rgba(255,122,46,0.14);color:var(--orange);}
+  .pr-who .you{background:rgba(43,217,163,0.12);color:var(--green);}
+  .pr-get{font-size:12.5px;color:var(--ice);background:rgba(255,255,255,0.04);border:1px solid var(--line);border-radius:10px;padding:8px 10px;}
+  .pr-get b{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--slate);margin-bottom:2px;}
+  .pr-time{font-size:12px;font-weight:700;color:var(--green);}
+  .pr-time.muted{color:var(--slate-light);font-weight:600;}
+  .pr-goal{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line-strong);min-height:240px;align-self:start;
+    opacity:.55;transition:opacity .5s ease,box-shadow .5s ease,border-color .5s;}
+  .pr-goal img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0;}
+  .pr-goal::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,22,34,0.05) 10%,rgba(11,22,34,0.55) 38%,rgba(11,22,34,0.96) 72%);}
+  .pr-goal-in{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;}
+  .pr-goal-in .pin{display:inline-flex;align-items:center;gap:6px;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    background:var(--orange);color:#10131a;padding:4px 9px;border-radius:6px;margin-bottom:8px;}
+  .pr-goal-in h4{font-size:19px;line-height:1.15;text-shadow:0 2px 10px rgba(0,0,0,.6);}
+  .pr-goal-in p{font-size:12.5px;color:#c9d5e2;text-shadow:0 1px 6px rgba(0,0,0,.7);margin-top:4px;}
+  .pr-goal.on{opacity:1;border-color:var(--orange);box-shadow:0 26px 60px -26px var(--orange-glow);}
+  .pr-cta{display:flex;justify-content:center;margin-top:46px;}
+  @media (prefers-reduced-motion: reduce){.pr-st,.pr-goal{opacity:1;} .pr-fill{transition:none;}}
+  @media(max-width:1080px){
+    .pr-rt{grid-template-columns:1fr;gap:26px;padding-left:84px;}
+    .pr-track,.pr-fill{top:0;left:31px;width:3px;height:auto;}
+    .pr-track{bottom:120px;right:auto;background:repeating-linear-gradient(180deg,rgba(255,122,46,0.35) 0 8px,transparent 8px 16px);}
+    .pr-fill{height:0;max-height:calc(100% - 120px);max-width:none;background:linear-gradient(180deg,var(--orange-deep),var(--orange));}
+    .pr-ico{position:absolute;left:-84px;top:0;}
+    .pr-st{min-height:64px;}
+    .pr-goal{min-height:200px;}
   }
-  .process-card{padding:0 4px;position:relative;z-index:1;}
-  .process-card .pnum{
-    font-family:'Oswald',sans-serif;font-size:15px;font-weight:700;color:var(--orange);
-    border:1px solid rgba(255,122,46,0.4);background:var(--navy);
-    width:42px;height:42px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;margin-bottom:18px;
-    box-shadow:0 0 0 6px var(--navy);
-  }
-  .process-card h4{font-size:15.5px;margin-bottom:8px;font-weight:700;text-transform:none;font-family:'Manrope',sans-serif;}
-  .process-card p{font-size:13px;color:var(--slate-light);}
+  @media(min-width:1081px){.pr-fill{height:3px !important;}}
+  @media(max-width:1080px){.pr-fill{width:3px !important;}}
+  @media(max-width:760px){.pr-cta .btn{width:100%;}}
 
   /* ===== TESTIMONIALS (karuselis, 12.11) ===== */
   .rv-trust{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:-18px auto 34px;
@@ -917,7 +951,6 @@
     .pkg-card.featured{transform:none;}
     .pkg-card.featured:hover{transform:translateY(-5px);}
     .community-grid{grid-template-columns:repeat(2,1fr);}
-    .process-grid{grid-template-columns:repeat(5,1fr);}
     .testi-grid{grid-template-columns:repeat(2,1fr);}
     .footer-grid{grid-template-columns:1fr 1fr;}
     .visa-aside{position:static;}
@@ -934,8 +967,6 @@
     section{padding:70px 0;}
     .section-head h2{font-size:28px;}
     .segments-grid, .pkg-grid, .testi-grid, .community-grid{grid-template-columns:1fr;}
-    .process-grid{grid-template-columns:repeat(2,1fr);}
-    .process-grid::before{display:none;}
     .quiz-widget{padding:28px 22px;}
     .quiz-options{grid-template-columns:1fr;}
     .quiz-result-actions{flex-direction:column;}
@@ -1500,19 +1531,68 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   </section>
 
   <!-- PROCESS -->
-  <section class="process">
+  <section class="process" id="process">
     <div class="wrap">
       <div class="section-head center reveal">
         <span class="eyebrow">Как мы работаем</span>
-        <h2>Пять шагов: от заявки до подачи документов</h2>
+        <h2>Ваш маршрут: 5 шагов от заявки до подачи документов</h2>
+        <p>На каждом шаге понятно, кто что делает и что вы получаете. Большую часть работы берём на себя.</p>
       </div>
-      <div class="process-grid">
-        <div class="process-card reveal"><div class="pnum">1</div><h4>Заявка и звонок</h4><p>Обсуждаем вашу ситуацию и цель — бесплатно, 15 минут.</p></div>
-        <div class="process-card reveal"><div class="pnum">2</div><h4>Анализ опыта и рисков</h4><p>Оцениваем квалификацию и визовые риски конкретно для вас.</p></div>
-        <div class="process-card reveal"><div class="pnum">3</div><h4>Подготовка документов</h4><p>Готовим резюме, сопроводительное письмо и визовый пакет.</p></div>
-        <div class="process-card reveal"><div class="pnum">4</div><h4>Проверка и правки</h4><p>Вы проверяете всё лично — вносим правки в рамках вашего пакета.</p></div>
-        <div class="process-card reveal"><div class="pnum">5</div><h4>Подача и сопровождение</h4><p>Подаёте документы — мы следим за сроками и остаёмся на связи до решения.</p></div>
+      <div class="pr-rt" data-route>
+        <div class="pr-track" aria-hidden="true"></div>
+        <div class="pr-fill" aria-hidden="true"></div>
+
+        <div class="pr-st">
+          <div class="pr-ico"><span class="n">1</span><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div>
+          <div class="pr-who"><span class="you">Вы</span><span class="we">Мы</span></div>
+          <h4>Заявка и звонок</h4>
+          <p>Обсуждаем вашу ситуацию и цель.</p>
+          <span class="pr-time">15 минут · бесплатно</span>
+        </div>
+
+        <div class="pr-st">
+          <div class="pr-ico"><span class="n">2</span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6M11 8v6"/></svg></div>
+          <div class="pr-who"><span class="we">Мы</span></div>
+          <h4>Анализ опыта и рисков</h4>
+          <p>Оцениваем квалификацию и визовые риски конкретно для вас.</p>
+          <div class="pr-get"><b>Вы получаете</b>Маршрут под ваш паспорт и список рисков</div>
+        </div>
+
+        <div class="pr-st">
+          <div class="pr-ico"><span class="n">3</span><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div>
+          <div class="pr-who"><span class="we">Мы</span></div>
+          <h4>Подготовка документов</h4>
+          <p>Готовим резюме, сопроводительное письмо и визовый пакет.</p>
+          <span class="pr-time">Черновик за 2 рабочих дня</span>
+        </div>
+
+        <div class="pr-st">
+          <div class="pr-ico"><span class="n">4</span><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+          <div class="pr-who"><span class="you">Вы</span><span class="we">Мы</span></div>
+          <h4>Проверка и правки</h4>
+          <p>Вы проверяете всё лично — вносим правки в рамках вашего пакета.</p>
+          <div class="pr-get"><b>Вы получаете</b>Финальные версии документов</div>
+        </div>
+
+        <div class="pr-st">
+          <div class="pr-ico"><span class="n">5</span><svg viewBox="0 0 24 24"><path d="M2 16l20-8-7 13-3-6z"/><path d="M12 15l3-3"/></svg></div>
+          <div class="pr-who"><span class="you">Вы подаёте</span><span class="we">Мы рядом</span></div>
+          <h4>Подача и сопровождение</h4>
+          <p>Следим за сроками и остаёмся на связи до решения.</p>
+          <span class="pr-time muted">До решения по вашей заявке</span>
+        </div>
+
+        <div class="pr-goal">
+          <img src="assets/segments/route_objekts.jpg" alt="Вид на ветропарк с высоты гондолы" width="560" height="420" loading="lazy">
+          <div class="pr-goal-in">
+            <span class="pin">📍 Объект</span>
+            <h4>Вахта на ветряке или платформе</h4>
+            <p>Решение принимают работодатель и миграционная служба — мы готовим вас так, чтобы шансы были реальными.</p>
+          </div>
+        </div>
       </div>
+
+      <div class="pr-cta"><a class="btn btn-primary" href="#quiz">Начать с шага 1 — бесплатно →</a></div>
     </div>
   </section>
 
@@ -2306,6 +2386,22 @@ document.addEventListener('DOMContentLoaded', function(){
     var r; window.addEventListener('resize', function(){ clearTimeout(r); r = setTimeout(build, 150); });
     build();
   });
+})();
+</script>
+<script>
+/* 29.11 «Как мы работаем»: līnija aizpildās, ritinot; soļi iedegas */
+(function(){
+  var rt = document.querySelector('[data-route]'); if(!rt) return;
+  var fill = rt.querySelector('.pr-fill'), items = [].slice.call(rt.querySelectorAll('.pr-st, .pr-goal'));
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mq = window.matchMedia('(max-width:1080px)');
+  function update(){
+    var r = rt.getBoundingClientRect(), vh = window.innerHeight, v = mq.matches;
+    var p = reduce ? 1 : Math.max(0, Math.min(1, (vh * 0.72 - r.top) / (r.height * (v ? 0.92 : 0.55) + 1)));
+    if(v){ fill.style.width = ""; fill.style.height = (p * 100) + "%"; } else { fill.style.height = ""; fill.style.width = (p * 100) + "%"; }
+    items.forEach(function(el, i){ el.classList.toggle("on", p >= (i / (items.length - 1)) * 0.97 || (p > 0 && i === 0)); });
+  }
+  window.addEventListener("scroll", update, {passive:true}); window.addEventListener("resize", update); update();
 })();
 </script>
 </body>
