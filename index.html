@@ -159,7 +159,7 @@
     --navy:        #101e2e;
     --navy-soft:   #16283c;
     --navy-card:   #13233555;
-    --slate:       #5c7187;
+    --slate:       #8094a9;
     --slate-light: #9fb0c2;
     --ice:         #eef3f8;
     --orange:      #ff7a2e;
@@ -363,9 +363,11 @@
   .hc-who b{color:var(--ice);font-weight:700;}
   .hc-pkg{color:var(--orange);font-weight:700;}
   .hc-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px 16px;border-top:1px dashed var(--line-strong);}
-  .hc-dots{display:flex;gap:8px;}
-  .hc-dots button{width:26px;height:6px;border-radius:6px;border:0;background:rgba(255,255,255,0.18);cursor:pointer;transition:all .3s;padding:0;}
-  .hc-dots button.on{background:var(--orange);width:40px;}
+  .hc-dots{display:flex;gap:2px;margin:-9px 0;}
+  .hc-dots button{width:30px;height:24px;display:flex;align-items:center;border:0;background:none;cursor:pointer;padding:0;transition:width .3s;}
+  .hc-dots button::before{content:"";width:26px;height:6px;border-radius:6px;background:rgba(255,255,255,0.18);transition:all .3s;}
+  .hc-dots button.on{width:44px;}
+  .hc-dots button.on::before{background:var(--orange);width:40px;}
   .hc-consent{font-size:11.5px;color:var(--slate);}
   @media (prefers-reduced-motion: reduce){.hc-slide.anim,.hc-fly i,.hc-bar i{animation:none;} .hc-bar i{width:100%;} .hc-fly i{left:94%;}}
   @media(max-width:900px){.hc-pt b{font-size:20px;} .hc-days .n{font-size:54px;} .hc-consent{display:none;}}
@@ -491,11 +493,11 @@
   .about-points{display:flex;flex-direction:column;gap:26px;}
   .point{display:flex;gap:18px;}
   .point .num{
-    font-family:'Oswald',sans-serif;font-weight:700;font-size:15px;color:var(--orange-deep);
+    font-family:'Oswald',sans-serif;font-weight:700;font-size:15px;color:var(--orange);
     background:rgba(255,122,46,0.12);width:38px;height:38px;border-radius:10px;
     display:flex;align-items:center;justify-content:center;flex-shrink:0;
   }
-  .point h4{font-size:17px;margin-bottom:6px;font-weight:700;text-transform:none;font-family:'Manrope',sans-serif;}
+  .point h3{font-size:17px;margin-bottom:6px;font-weight:700;text-transform:none;font-family:'Manrope',sans-serif;}
   .point p{color:var(--slate-light);font-size:14.5px;}
 
   /* ===== SEGMENTS ===== */
@@ -533,7 +535,7 @@
     text-transform:uppercase;background:var(--orange);color:#10131a;padding:6px 11px;border-radius:6px;font-weight:600;}
   .sg-body{display:flex;flex-direction:column;gap:12px;padding:20px 22px 22px;flex:1;}
   .sg-who{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--slate-light);font-weight:700;}
-  .sg h4{font-size:21px;line-height:1.2;text-transform:none;font-weight:600;letter-spacing:0;}
+  .sg h3{font-size:21px;line-height:1.2;text-transform:none;font-weight:600;letter-spacing:0;}
   .sg p{color:var(--slate-light);font-size:14.5px;flex:1;}
   .sg-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 16px;border-radius:10px;
     font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase;
@@ -549,7 +551,7 @@
     .sg-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -16px;padding:4px 16px 18px;scrollbar-width:none;}
     .sg-grid::-webkit-scrollbar{display:none;}
     .sg{flex:0 0 84%;scroll-snap-align:start;}
-    .sg h4{font-size:20px;}
+    .sg h3{font-size:20px;}
   }
 
   /* ===== QUIZ ===== */
@@ -614,7 +616,7 @@
     background:rgba(255,122,46,0.14);border:1px solid rgba(255,122,46,0.34);
     display:flex;align-items:center;justify-content:center;font-size:20px;
   }
-  .lm-top h4{
+  .lm-top h3{
     font-family:'Oswald',sans-serif;font-size:18px;font-weight:600;
     margin-bottom:6px;color:var(--ice);letter-spacing:0;
   }
@@ -977,7 +979,7 @@
     font-family:'Oswald',sans-serif;font-size:12px;display:flex;align-items:center;justify-content:center;color:var(--slate-light);transition:all .4s;}
   .pr-st.on .pr-ico{background:linear-gradient(135deg,var(--orange),var(--orange-deep));color:#10131a;border-color:transparent;box-shadow:0 14px 34px -10px var(--orange-glow);transform:translateY(-3px);}
   .pr-st.on .pr-ico .n{background:var(--ice);color:#10131a;border-color:transparent;}
-  .pr-st h4{font-size:16.5px;font-family:'Manrope',sans-serif;text-transform:none;font-weight:700;letter-spacing:0;}
+  .pr-st h3{font-size:16.5px;font-family:'Manrope',sans-serif;text-transform:none;font-weight:700;letter-spacing:0;}
   .pr-st p{font-size:13.5px;color:var(--slate-light);}
   .pr-who{display:flex;gap:6px;flex-wrap:wrap;}
   .pr-who span{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:6px;}
@@ -994,7 +996,7 @@
   .pr-goal-in{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;}
   .pr-goal-in .pin{display:inline-flex;align-items:center;gap:6px;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
     background:var(--orange);color:#10131a;padding:4px 9px;border-radius:6px;margin-bottom:8px;}
-  .pr-goal-in h4{font-size:19px;line-height:1.15;text-shadow:0 2px 10px rgba(0,0,0,.6);}
+  .pr-goal-in h3{font-size:19px;line-height:1.15;text-shadow:0 2px 10px rgba(0,0,0,.6);}
   .pr-goal-in p{font-size:12.5px;color:#c9d5e2;text-shadow:0 1px 6px rgba(0,0,0,.7);margin-top:4px;}
   .pr-goal.on{opacity:1;border-color:var(--orange);box-shadow:0 26px 60px -26px var(--orange-glow);}
   .pr-cta{display:flex;justify-content:center;margin-top:46px;}
@@ -1047,10 +1049,11 @@
   .rv-nav:hover{border-color:var(--orange);color:var(--orange);}
   .rv-nav:disabled{opacity:.3;cursor:default;}
   .rv-prev{left:-22px;} .rv-next{right:-22px;}
-  .rv-dots{display:flex;justify-content:center;gap:8px;margin-top:22px;}
-  .rv-dots button{width:8px;height:8px;border-radius:999px;background:var(--line-strong);border:0;padding:0;cursor:pointer;
-    transition:width .2s,background .2s;}
-  .rv-dots button[aria-selected="true"]{width:24px;background:var(--orange);}
+  .rv-dots{display:flex;justify-content:center;gap:2px;margin-top:16px;}
+  .rv-dots button{width:24px;height:24px;display:flex;align-items:center;justify-content:center;background:none;border:0;padding:0;cursor:pointer;transition:width .2s;}
+  .rv-dots button::before{content:"";width:8px;height:8px;border-radius:999px;background:var(--line-strong);transition:width .2s,background .2s;}
+  .rv-dots button[aria-selected="true"]{width:32px;}
+  .rv-dots button[aria-selected="true"]::before{width:24px;background:var(--orange);}
   @media(max-width:1024px){ .rv-card{flex-basis:calc((100% - 22px)/2);} .rv-prev{left:-8px;} .rv-next{right:-8px;} }
   @media(max-width:760px){
     .rv-card{flex-basis:86%;scroll-snap-align:center;}
@@ -1140,7 +1143,7 @@
   .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:50px;}
   .footer-brand p{color:var(--slate-light);font-size:14px;margin:18px 0 22px;max-width:300px;}
   .footer-social{display:flex;gap:10px;}
-  .footer-col h4{font-size:13.5px;letter-spacing:0.06em;color:var(--ice);margin-bottom:18px;}
+  .footer-col h3{font-size:13.5px;letter-spacing:0.06em;color:var(--ice);margin-bottom:18px;}
   .footer-col ul{display:flex;flex-direction:column;gap:12px;}
   .footer-col a{font-size:14px;color:var(--slate-light);transition:color .15s;}
   .footer-col a:hover{color:var(--orange);}
@@ -1435,19 +1438,19 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         <div class="about-points">
           <div class="point">
             <div class="num">01</div>
-            <div><h4>Знаем, куда реально пускают с вашим паспортом</h4><p>Актуальные маршруты для граждан России, Беларуси, Казахстана и других стран. Если маршрута для вас нет — скажем об этом до оплаты.</p></div>
+            <div><h3>Знаем, куда реально пускают с вашим паспортом</h3><p>Актуальные маршруты для граждан России, Беларуси, Казахстана и других стран. Если маршрута для вас нет — скажем об этом до оплаты.</p></div>
           </div>
           <div class="point">
             <div class="num">02</div>
-            <div><h4>Резюме, которое дочитывают до конца</h4><p>Сначала резюме читает программа (ATS) и отсеивает всё «не по формату». Пишем так, чтобы ваш опыт дошёл до живого рекрутера.</p></div>
+            <div><h3>Резюме, которое дочитывают до конца</h3><p>Сначала резюме читает программа (ATS) и отсеивает всё «не по формату». Пишем так, чтобы ваш опыт дошёл до живого рекрутера.</p></div>
           </div>
           <div class="point">
             <div class="num">03</div>
-            <div><h4>Один менеджер на весь путь</h4><p>От заявки до посадки на рейс вас ведёт один человек. Не нужно каждый раз объяснять всё заново.</p></div>
+            <div><h3>Один менеджер на весь путь</h3><p>От заявки до посадки на рейс вас ведёт один человек. Не нужно каждый раз объяснять всё заново.</p></div>
           </div>
           <div class="point">
             <div class="num">04</div>
-            <div><h4>Без сказок</h4><p>Прямо говорим, что зависит от нас, а что — от работодателя и миграционной службы. «Гарантию визы» дают только мошенники.</p></div>
+            <div><h3>Без сказок</h3><p>Прямо говорим, что зависит от нас, а что — от работодателя и миграционной службы. «Гарантию визы» дают только мошенники.</p></div>
           </div>
         </div>
       </div>
@@ -1471,7 +1474,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
           </div>
           <div class="sg-body">
             <span class="sg-who">Впервые думаю о вахте</span>
-            <h4>«Хочу на вахту за границу — но не знаю, с чего начать»</h4>
+            <h3>«Хочу на вахту за границу — но не знаю, с чего начать»</h3>
             <p>Минутный тест покажет, подходит ли ваш опыт, и даст план из 3 шагов. Чек-лист документов — в подарок.</p>
             <a class="sg-btn" href="#quiz">Пройти тест →</a>
           </div>
@@ -1483,7 +1486,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
           </div>
           <div class="sg-body">
             <span class="sg-who">Работаю руками</span>
-            <h4>«Я механик, сварщик или электрик. Подойдёт ли мой опыт?»</h4>
+            <h3>«Я механик, сварщик или электрик. Подойдёт ли мой опыт?»</h3>
             <p>Ваш опыт ближе к ветрякам и платформам, чем кажется. Напишите боту, кем работаете, — подскажем, что уже подходит.</p>
             <a class="sg-btn" href="https://t.me/fiforoute_support_bot?start=seg_opyt" target="_blank" rel="noopener">Спросить в Telegram →</a>
           </div>
@@ -1495,7 +1498,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
           </div>
           <div class="sg-body">
             <span class="sg-who">Откликаюсь — тишина</span>
-            <h4>«Отправил 30 откликов — и ни одного ответа»</h4>
+            <h3>«Отправил 30 откликов — и ни одного ответа»</h3>
             <p>Чаще всего резюме отсеивает программа ещё до рекрутера. Аудит под конкретную вакансию покажет, что именно мешает.</p>
             <a class="sg-btn" href="/pakety/audit/">Узнать причину — $39 →</a>
           </div>
@@ -1507,7 +1510,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
           </div>
           <div class="sg-body">
             <span class="sg-who">Хочу пройти весь путь</span>
-            <h4>«Проведите меня от резюме до вылета»</h4>
+            <h3>«Проведите меня от резюме до вылета»</h3>
             <p>Страна и легальный маршрут для вашего паспорта, документы, подготовка к собеседованию — с вами один менеджер на весь путь.</p>
             <a class="sg-btn" href="#services">Смотреть пакеты →</a>
           </div>
@@ -1596,7 +1599,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
             <div class="lm-top">
               <div class="lm-ic">📄</div>
               <div>
-                <h4>Заберите чек-лист «12 документов для работы за границей» и свой план</h4>
+                <h3>Заберите чек-лист «12 документов для работы за границей» и свой план</h3>
                 <p>PDF на 6 страниц: что готовить заранее, сколько оформляется каждый документ и в каком порядке их делать. Плюс план из 3 шагов по вашим ответам теста.</p>
               </div>
             </div>
@@ -1738,7 +1741,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       <div class="section-head center reveal">
         <span class="eyebrow">Пакеты услуг</span>
         <h2>Выберите уровень сопровождения</h2>
-        <p>Во всех пакетах: черновик резюме за 2 рабочих дня и <a href="refund-policy.html" style="color:var(--orange);">правки в рамках пакета</a>: 1 раунд в «Старте», 3 в «Карьерном билдере», без лимита в «Акселераторе» и VIP. <a href="/pakety/" style="color:var(--orange);">Сравнить все пакеты →</a></p>
+        <p>Во всех пакетах: черновик резюме за 2 рабочих дня и <a href="refund-policy.html" style="color:var(--orange);text-decoration:underline;text-underline-offset:3px;">правки в рамках пакета</a>: 1 раунд в «Старте», 3 в «Карьерном билдере», без лимита в «Акселераторе» и VIP. <a href="/pakety/" style="color:var(--orange);text-decoration:underline;text-underline-offset:3px;">Сравнить все пакеты →</a></p>
       </div>
       <div class="pkg-first reveal">
         <div class="pkg-first-text">
@@ -1912,7 +1915,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         <div class="pr-st">
           <div class="pr-ico"><span class="n">1</span><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div>
           <div class="pr-who"><span class="you">Вы</span><span class="we">Мы</span></div>
-          <h4>Заявка и звонок</h4>
+          <h3>Заявка и звонок</h3>
           <p>Обсуждаем вашу ситуацию и цель.</p>
           <span class="pr-time">15 минут · бесплатно</span>
         </div>
@@ -1920,7 +1923,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         <div class="pr-st">
           <div class="pr-ico"><span class="n">2</span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6M11 8v6"/></svg></div>
           <div class="pr-who"><span class="we">Мы</span></div>
-          <h4>Анализ опыта и рисков</h4>
+          <h3>Анализ опыта и рисков</h3>
           <p>Оцениваем квалификацию и визовые риски конкретно для вас.</p>
           <div class="pr-get"><b>Вы получаете</b>Маршрут под ваш паспорт и список рисков</div>
         </div>
@@ -1928,7 +1931,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         <div class="pr-st">
           <div class="pr-ico"><span class="n">3</span><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div>
           <div class="pr-who"><span class="we">Мы</span></div>
-          <h4>Подготовка документов</h4>
+          <h3>Подготовка документов</h3>
           <p>Готовим резюме, сопроводительное письмо и визовый пакет.</p>
           <span class="pr-time">Черновик за 2 рабочих дня</span>
         </div>
@@ -1936,7 +1939,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         <div class="pr-st">
           <div class="pr-ico"><span class="n">4</span><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
           <div class="pr-who"><span class="you">Вы</span><span class="we">Мы</span></div>
-          <h4>Проверка и правки</h4>
+          <h3>Проверка и правки</h3>
           <p>Вы проверяете всё лично — вносим правки в рамках вашего пакета.</p>
           <div class="pr-get"><b>Вы получаете</b>Финальные версии документов</div>
         </div>
@@ -1944,7 +1947,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         <div class="pr-st">
           <div class="pr-ico"><span class="n">5</span><svg viewBox="0 0 24 24"><path d="M2 16l20-8-7 13-3-6z"/><path d="M12 15l3-3"/></svg></div>
           <div class="pr-who"><span class="you">Вы подаёте</span><span class="we">Мы рядом</span></div>
-          <h4>Подача и сопровождение</h4>
+          <h3>Подача и сопровождение</h3>
           <p>Следим за сроками и остаёмся на связи до решения.</p>
           <span class="pr-time muted">До решения по вашей заявке</span>
         </div>
@@ -1953,7 +1956,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
           <img src="assets/segments/route_objekts.jpg" alt="Вид на ветропарк с высоты гондолы" width="560" height="420" loading="lazy">
           <div class="pr-goal-in">
             <span class="pin">📍 Объект</span>
-            <h4>Вахта на ветряке или платформе</h4>
+            <h3>Вахта на ветряке или платформе</h3>
             <p>Решение принимают работодатель и миграционная служба — мы готовим вас так, чтобы шансы были реальными.</p>
           </div>
         </div>
@@ -1978,7 +1981,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         <button class="rv-nav rv-prev" type="button" aria-label="Предыдущие отзывы">‹</button>
         <div class="rv-track" tabindex="0" aria-label="Отзывы клиентов — листайте">
         <article class="rv-card" aria-roledescription="отзыв">
-          <div class="rv-top"><div class="rv-stars" aria-label="Оценка 5 из 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div><span class="rv-badge">✓ С согласия клиента</span></div>
+          <div class="rv-top"><div class="rv-stars" role="img" aria-label="Оценка 5 из 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div><span class="rv-badge">✓ С согласия клиента</span></div>
           <blockquote class="rv-quote">«Я думал, казахов туда просто не берут. Оказалось — моё резюме даже не открывал человек.»</blockquote>
           <p class="rv-result"><b>Результат:</b> Полгода без ответов. После переделки резюме под ATS — первый контракт на судне-установщике ветряков через 34 дня.</p>
           <div class="rv-person">
@@ -1988,7 +1991,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
           <span class="rv-pkg">Пакет «Карьерный билдер»</span>
         </article>
         <article class="rv-card" aria-roledescription="отзыв">
-          <div class="rv-top"><div class="rv-stars" aria-label="Оценка 5 из 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div><span class="rv-badge">✓ С согласия клиента</span></div>
+          <div class="rv-top"><div class="rv-stars" role="img" aria-label="Оценка 5 из 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div><span class="rv-badge">✓ С согласия клиента</span></div>
           <blockquote class="rv-quote">«В 48 лет начинать с нуля в море? Мне все крутили пальцем у виска.»</blockquote>
           <p class="rv-result"><b>Результат:</b> Без офшорного опыта и со школьным английским — контракт на сервисные ротации в Северном море через 51 день.</p>
           <div class="rv-person">
@@ -1998,7 +2001,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
           <span class="rv-pkg">Пакет «Акселератор»</span>
         </article>
         <article class="rv-card" aria-roledescription="отзыв">
-          <div class="rv-top"><div class="rv-stars" aria-label="Оценка 5 из 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div><span class="rv-badge">✓ С согласия клиента</span></div>
+          <div class="rv-top"><div class="rv-stars" role="img" aria-label="Оценка 5 из 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div><span class="rv-badge">✓ С согласия клиента</span></div>
           <blockquote class="rv-quote">«Оффер на руках был, а толку? Консульство давало запись только на осень, когда сезон уже закончится.»</blockquote>
           <p class="rv-result"><b>Результат:</b> Вышел на первый объект в Балтийском море через 43 дня после первого звонка.</p>
           <div class="rv-person">
@@ -2008,7 +2011,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
           <span class="rv-pkg">Пакет «VIP под ключ»</span>
         </article>
         <article class="rv-card" aria-roledescription="отзыв">
-          <div class="rv-top"><div class="rv-stars" aria-label="Оценка 5 из 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div><span class="rv-badge">✓ С согласия клиента</span></div>
+          <div class="rv-top"><div class="rv-stars" role="img" aria-label="Оценка 5 из 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div><span class="rv-badge">✓ С согласия клиента</span></div>
           <blockquote class="rv-quote">«Все говорят про морские вышки, но никто не объясняет новичкам: самый лёгкий вход в отрасль — это суша.»</blockquote>
           <p class="rv-result"><b>Результат:</b> Без опыта в энергетике — помощник монтажника на ветропарке на севере Швеции через 28 дней.</p>
           <div class="rv-person">
@@ -2018,7 +2021,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
           <span class="rv-pkg">Пакет «Карьерный билдер»</span>
         </article>
         <article class="rv-card" aria-roledescription="отзыв">
-          <div class="rv-top"><div class="rv-stars" aria-label="Оценка 5 из 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div><span class="rv-badge">✓ С согласия клиента</span></div>
+          <div class="rv-top"><div class="rv-stars" role="img" aria-label="Оценка 5 из 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div><span class="rv-badge">✓ С согласия клиента</span></div>
           <blockquote class="rv-quote">«Рекрутер задал вопрос, а у меня в голове белый шум. Я просто положил трубку от стыда.»</blockquote>
           <p class="rv-result"><b>Результат:</b> Три проваленных видеособеседования. После подготовки — оффер на следующий день после интервью.</p>
           <div class="rv-person">
@@ -2028,7 +2031,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
           <span class="rv-pkg">Пакет «Акселератор»</span>
         </article>
         <article class="rv-card" aria-roledescription="отзыв">
-          <div class="rv-top"><div class="rv-stars" aria-label="Оценка 5 из 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div><span class="rv-badge">✓ С согласия клиента</span></div>
+          <div class="rv-top"><div class="rv-stars" role="img" aria-label="Оценка 5 из 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div><span class="rv-badge">✓ С согласия клиента</span></div>
           <blockquote class="rv-quote">«Я потратил $1800 на «международные» корки, а в Европе мне сказали: «Можете повесить их в рамку на стену».»</blockquote>
           <p class="rv-result"><b>Результат:</b> Разобрались, какие сертификаты признают на самом деле, — через 41 день сервисные работы на верфи по прямому контракту.</p>
           <div class="rv-person">
@@ -2038,7 +2041,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
           <span class="rv-pkg">Пакет «Карьерный билдер»</span>
         </article>
         <article class="rv-card" aria-roledescription="отзыв">
-          <div class="rv-top"><div class="rv-stars" aria-label="Оценка 5 из 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div><span class="rv-badge">✓ С согласия клиента</span></div>
+          <div class="rv-top"><div class="rv-stars" role="img" aria-label="Оценка 5 из 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div><span class="rv-badge">✓ С согласия клиента</span></div>
           <blockquote class="rv-quote">«Они забирали почти половину моей зарплаты каждый месяц. И говорили: «Рыпнешься — аннулируем визу».»</blockquote>
           <p class="rv-result"><b>Результат:</b> Через 38 дней — прямой контракт с генподрядчиком на том же объекте, без посредника.</p>
           <div class="rv-person">
@@ -2048,7 +2051,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
           <span class="rv-pkg">Пакет «VIP под ключ»</span>
         </article>
         <article class="rv-card" aria-roledescription="отзыв">
-          <div class="rv-top"><div class="rv-stars" aria-label="Оценка 5 из 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div><span class="rv-badge">✓ С согласия клиента</span></div>
+          <div class="rv-top"><div class="rv-stars" role="img" aria-label="Оценка 5 из 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div><span class="rv-badge">✓ С согласия клиента</span></div>
           <blockquote class="rv-quote">«В отделе кадров мне сказали: вам 52, куда вы лезете? Дайте дорогу молодым.»</blockquote>
           <p class="rv-result"><b>Результат:</b> После 50 предлагали только работу сторожа. Через 47 дней — ротация на судне обеспечения в Персидском заливе.</p>
           <div class="rv-person">
@@ -2058,7 +2061,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
           <span class="rv-pkg">Пакет «Карьерный билдер»</span>
         </article>
         <article class="rv-card" aria-roledescription="отзыв">
-          <div class="rv-top"><div class="rv-stars" aria-label="Оценка 5 из 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div><span class="rv-badge rv-badge-soft">✓ Клиент FIFO Route</span></div>
+          <div class="rv-top"><div class="rv-stars" role="img" aria-label="Оценка 5 из 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div><span class="rv-badge rv-badge-soft">✓ Клиент FIFO Route</span></div>
           <blockquote class="rv-quote">«Был уверен, что с моими документами визу не дадут. Менеджер нашёл маршрут, о котором я даже не знал. Через 2 месяца уже летел на объект.»</blockquote>
           
           <div class="rv-person">
@@ -2068,7 +2071,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
           
         </article>
         <article class="rv-card" aria-roledescription="отзыв">
-          <div class="rv-top"><div class="rv-stars" aria-label="Оценка 5 из 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div><span class="rv-badge rv-badge-soft">✓ Клиент FIFO Route</span></div>
+          <div class="rv-top"><div class="rv-stars" role="img" aria-label="Оценка 5 из 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div><span class="rv-badge rv-badge-soft">✓ Клиент FIFO Route</span></div>
           <blockquote class="rv-quote">«Полгода рассылал резюме без ответа. Оказалось, оно просто не проходило автоматический отбор. После переделки — три приглашения за месяц.»</blockquote>
           
           <div class="rv-person">
@@ -2078,7 +2081,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
           
         </article>
         <article class="rv-card" aria-roledescription="отзыв">
-          <div class="rv-top"><div class="rv-stars" aria-label="Оценка 5 из 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div><span class="rv-badge rv-badge-soft">✓ Клиент FIFO Route</span></div>
+          <div class="rv-top"><div class="rv-stars" role="img" aria-label="Оценка 5 из 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div><span class="rv-badge rv-badge-soft">✓ Клиент FIFO Route</span></div>
           <blockquote class="rv-quote">«Взял VIP-пакет — и не зря. Куратор сам напоминал о сроках, проверял каждый документ. Я просто следовал плану.»</blockquote>
           
           <div class="rv-person">
@@ -2192,11 +2195,11 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         </div>
         <div class="faq-item reveal">
           <button class="faq-q" type="button">Что если меня не устроит результат? <span class="plus">+</span></button>
-          <div class="faq-a"><div class="faq-a-inner">Все пакеты включают гарантию удовлетворённости и от 1 до неограниченного числа раундов правок в зависимости от выбранного тарифа. Подробные условия — в <a href="refund-policy.html" style="color:var(--orange);">Политике возврата</a>.</div></div>
+          <div class="faq-a"><div class="faq-a-inner">Все пакеты включают гарантию удовлетворённости и от 1 до неограниченного числа раундов правок в зависимости от выбранного тарифа. Подробные условия — в <a href="refund-policy.html" style="color:var(--orange);text-decoration:underline;text-underline-offset:3px;">Политике возврата</a>.</div></div>
         </div>
         <div class="faq-item reveal">
           <button class="faq-q" type="button">Можно ли начать без выбора пакета? <span class="plus">+</span></button>
-          <div class="faq-a"><div class="faq-a-inner">Да. Три бесплатных способа: <a href="#quiz" style="color:var(--orange);">минутный тест</a> на сайте, <a href="https://t.me/fiforoute_support_bot?start=check" target="_blank" rel="noopener" style="color:var(--orange);">проверка вакансии в Telegram-боте</a> или 15-минутная консультация. Пакет можно выбрать потом — или не выбирать вовсе.</div></div>
+          <div class="faq-a"><div class="faq-a-inner">Да. Три бесплатных способа: <a href="#quiz" style="color:var(--orange);text-decoration:underline;text-underline-offset:3px;">минутный тест</a> на сайте, <a href="https://t.me/fiforoute_support_bot?start=check" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;text-underline-offset:3px;">проверка вакансии в Telegram-боте</a> или 15-минутная консультация. Пакет можно выбрать потом — или не выбирать вовсе.</div></div>
         </div>
       </div>
     </div>
@@ -2276,7 +2279,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         </div>
       </div>
       <div class="footer-col">
-        <h4>Услуги</h4>
+        <h3>Услуги</h3>
         <ul>
           <li><a href="#services">Пакет «Старт»</a></li>
           <li><a href="#services">Карьерный билдер</a></li>
@@ -2285,7 +2288,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Компания</h4>
+        <h3>Компания</h3>
         <ul>
           <li><a href="/o-proekte/">О проекте</a></li>
           <li><a href="#visa">Виза и легализация</a></li>
@@ -2294,7 +2297,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Мы на связи</h4>
+        <h3>Мы на связи</h3>
         <ul>
           <li><a href="https://t.me/fiforoute" target="_blank" rel="noopener">Telegram-канал</a></li>
           <li><a href="https://t.me/fiforoute_support_bot" target="_blank" rel="noopener">Поддержка в Telegram</a></li>
