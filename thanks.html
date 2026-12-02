@@ -2,6 +2,21 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
+<script>
+/* 02.12: Stripe pāradresē ar ?session_id=cs_… → personīga poga «Заполнить анкету в Telegram».
+   Numuru nolasām un UZREIZ izņemam no adreses — pirms ielādējas analītika (GA4/Clarity to neredz). */
+(function(){
+  try {
+    var u = new URL(location.href), sid = u.searchParams.get('session_id') || '';
+    if (sid) {
+      var tail = sid.replace(/^cs_(live|test)_/, '').slice(-40);
+      if (/^[A-Za-z0-9]{24,63}$/.test(tail)) sessionStorage.setItem('fr_sid', tail);
+      u.searchParams.delete('session_id');
+      history.replaceState(null, '', u.pathname + (u.search || '') + u.hash);
+    }
+  } catch (e) {}
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Оплата получена — FIFO Route</title>
 <meta name="robots" content="noindex, nofollow">
@@ -86,8 +101,8 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     <div class="step">
       <div class="n">1</div>
       <div>
-        <h3>Заполните анкету — 7–10 минут</h3>
-        <p>Опыт, образование, гражданство, желаемая страна. Именно из этих данных мы соберём ваше резюме и подберём визовый маршрут. Старое резюме и сертификаты можно потом просто прислать ответным письмом на hello@fiforoute.work или в Telegram.</p>
+        <h3>Заполните анкету — сейчас или позже</h3>
+        <p>Опыт, гражданство, специальность, желаемая страна — из этих данных мы соберём ваше резюме. Удобнее всего в Telegram: по одному вопросу, каждый ответ сохраняется — можно прерваться и продолжить позже. Ссылка на анкету также придёт вам на почту. Старое резюме и сертификаты можно прислать прямо в чат.</p>
       </div>
     </div>
     <div class="step">
@@ -105,7 +120,9 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       </div>
     </div>
 
-    <a class="btn" href="https://forms.gle/XjYDJGCbkHFGMMtA7" target="_blank" rel="noopener">Заполнить анкету →</a>
+    <a class="btn" id="tg-anketa" href="https://t.me/fiforoute_client_bot" target="_blank" rel="noopener" style="display:none">Заполнить анкету в Telegram →</a>
+    <a class="btn" id="form-anketa" href="https://forms.gle/XjYDJGCbkHFGMMtA7" target="_blank" rel="noopener">Заполнить анкету →</a>
+    <p class="alt" id="anketa-later">Можно заполнить сейчас или позже — ссылка также придёт на почту.</p>
 
     <p class="alt">Вопросы? Напишите в <a href="https://t.me/fiforoute_support_bot" target="_blank" rel="noopener">поддержку в Telegram</a> или на <a href="mailto:hello@fiforoute.work">hello@fiforoute.work</a></p>
   </div>
@@ -113,6 +130,18 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 <footer>© 2026 FIFO Route · <a href="/">На главную</a></footer>
 <script>
 document.addEventListener('DOMContentLoaded', function(){
+  // 02.12: personīga saite uz klientu botu (ja Stripe atsūtīja apmaksas numuru) — Telegram poga galvenā, forma otrā
+  try {
+    var tail = sessionStorage.getItem('fr_sid');
+    if (tail && /^[A-Za-z0-9]{24,63}$/.test(tail)) {
+      var tg = document.getElementById('tg-anketa'), form = document.getElementById('form-anketa');
+      tg.href = 'https://t.me/fiforoute_client_bot?start=s' + tail;
+      tg.style.display = '';
+      form.textContent = 'Или заполнить форму на сайте (7–10 минут)';
+      form.style.background = 'transparent'; form.style.border = '1px solid var(--line-strong)';
+      form.style.color = 'var(--ice)'; form.style.boxShadow = 'none'; form.style.marginTop = '12px';
+    }
+  } catch (e) {}
   // Stripe pogas — ar pakotnes nosaukumu
   var pkgs = {'28800':'Start','28801':'Karjernyj bilder','28802':'Akselerator','28803':'VIP'};
   document.querySelectorAll('a[href*="buy.stripe.com"]').forEach(function(a){
