@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Карта вахты: офшорные ветропарки и платформы Европы | FIFO Route</title>
-<meta name="description" content="Интерактивная карта офшорных ветропарков и нефтегазовых платформ Европы: что работает, что строится, кто нужен на объектах и сколько вакансий в каждой стране. Данные EMODnet, обновляются еженедельно.">
+<title>Карта вахты: ветропарки на суше и в море, платформы Европы | FIFO Route</title>
+<meta name="description" content="Интерактивная карта ветропарков на суше и в море и нефтегазовых платформ Европы: что работает, что строится, кто нужен на объектах и сколько вакансий в каждой стране. Данные EMODnet и OpenStreetMap, обновляются еженедельно.">
 <link rel="canonical" href="https://fiforoute.work/karta/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Карта вахты: ветропарки и платформы Европы">
-<meta property="og:description" content="Интерактивная карта офшорных ветропарков и нефтегазовых платформ Европы: что работает, что строится, кто нужен на объектах и сколько вакансий в каждой стране. Данные EMODnet, обновляются еженедельно.">
+<meta property="og:description" content="Интерактивная карта ветропарков на суше и в море и нефтегазовых платформ Европы: что работает, что строится, кто нужен на объектах и сколько вакансий в каждой стране. Данные EMODnet и OpenStreetMap, обновляются еженедельно.">
 <meta property="og:url" content="https://fiforoute.work/karta/">
 <meta property="og:image" content="https://fiforoute.work/assets/og-banner.jpg">
 <meta property="og:locale" content="ru_RU">
@@ -22,9 +22,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebPage","name":"Карта вахты: офшорные ветропарки и платформы Европы",
- "url":"https://fiforoute.work/karta/","inLanguage":"ru","description":"Интерактивная карта офшорных ветропарков и нефтегазовых платформ Европы: что работает, что строится, кто нужен на объектах и сколько вакансий в каждой стране. Данные EMODnet, обновляются еженедельно.",
+ "url":"https://fiforoute.work/karta/","inLanguage":"ru","description":"Интерактивная карта ветропарков на суше и в море и нефтегазовых платформ Европы: что работает, что строится, кто нужен на объектах и сколько вакансий в каждой стране. Данные EMODnet и OpenStreetMap, обновляются еженедельно.",
  "isBasedOn":{"@type":"Dataset","name":"EMODnet Human Activities: Wind Farms; Offshore Installations",
    "description":"Открытые данные Европейской сети морских наблюдений EMODnet (тематика Human Activities): расположение и статус офшорных ветропарков и нефтегазовых установок в морях Европы. Лицензия CC BY 4.0.",
    "creator":{"@type":"Organization","name":"EMODnet Human Activities","url":"https://emodnet.ec.europa.eu/human-activities"},
@@ -82,6 +83,8 @@
     color:var(--ice);font:600 12.5px 'Manrope',sans-serif;padding:6px 11px;border-radius:99px;cursor:pointer;transition:.15s;}
   .om-chip i{width:10px;height:10px;border-radius:50%;flex:none}
   .om-chip.off{opacity:.45}
+  .on-cl{background:rgba(180,140,255,.28);border-radius:50%}
+  .on-cl div{width:30px;height:30px;margin:5px;border-radius:50%;background:#b48cff;color:#0b1622;font:700 12px/30px Inter,system-ui,sans-serif;text-align:center}
   .om-chip .n{font-size:11px;color:var(--slate-light)}
   .om-sel{pointer-events:auto;margin-left:auto;background:rgba(11,22,34,.85);border:1px solid var(--line-strong);color:var(--ice);border-radius:99px;padding:6px 10px;font:600 12.5px 'Manrope',sans-serif;}
   .om-legend{position:absolute;z-index:500;left:12px;bottom:12px;background:rgba(11,22,34,.85);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:11.5px;color:var(--slate-light);}
@@ -165,7 +168,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 
     <div class="om-grid">
       <div class="om-mapbox">
-        <div id="map" role="region" aria-label="Карта офшорных ветропарков и платформ"></div>
+        <div id="map" role="region" aria-label="Карта ветропарков на суше и в море и нефтегазовых платформ"></div>
         <div class="om-bar" id="bar"></div>
         <div class="om-legend">Размер точки ветропарка — мощность</div>
       </div>
@@ -195,9 +198,14 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   </div>
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
 <script>
 (async function(){
   const D = await (await fetch("/karta/offshore_map.json")).json();
+  // 02.12: sauszemes vēja parki (OpenStreetMap, ODbL) — atsevišķs fails; ja nav — karte strādā kā agrāk
+  let ON = {points: [], by_country: {}, total: 0, attribution: ""};
+  try { const r = await fetch("/karta/onshore_map.json"); if (r.ok) ON = await r.json(); } catch(e) {}
+  const onPts = (ON.points || []).map(p => ({ll: [p[0], p[1]], n: p[2], mw: p[3], c: p[4], k: "on", s: "work"}));
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const fmt = n => n==null ? "—" : n.toLocaleString("ru-RU");
   const LAYERS = [
@@ -205,35 +213,43 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     {id:"w_build", k:"w", s:"build", label:"Строятся", color:"#ff7a2e", on:true},
     {id:"w_plan", k:"w", s:"plan", label:"В планах", color:"#58a6ff", on:false},
     {id:"p", k:"p", s:null, label:"Нефть и газ: платформы", color:"#ffc24a", on:true},
+    {id:"on", k:"on", s:"work", label:"Ветропарки на суше", color:"#b48cff", on:true},
   ];
   const WHO = {
     w_work: "техники ВЭУ (сервис), электрики HV, механики-гидравлики, специалисты по лопастям",
     w_build: "монтажники, такелажники и стропальщики, сварщики, электрики, крановщики",
     w_plan: "пока проект: через 1–3 года понадобятся монтажники и сервисные техники",
     p: "механики, электрики, сварщики, риггеры, операторы — с BOSIET и медкомиссией",
+    on: "сервисные техники ВЭУ, электрики, механики-гидравлики. На суше начинать проще — порог входа ниже, чем в море",
   };
   const T = D.totals;
   document.getElementById("stats").innerHTML = [
-    [T.wind_work, "ветропарков работают"], [T.wind_build, "строятся сейчас"], [T.wind_plan, "в планах"],
-    [T.platforms, "нефтегазовых платформ"], [(T.mw_work/1000).toFixed(1).replace(".",",")+" ГВт", "мощность в работе"]]
+    [T.wind_work, "ветропарков в море работают"], [T.wind_build, "строятся сейчас"], [T.wind_plan, "в планах"],
+    ...(onPts.length ? [[onPts.length, "ветропарков на суше"]] : []),
+    [T.platforms, "нефтегазовых платформ"], [(T.mw_work/1000).toFixed(1).replace(".",",")+" ГВт", "мощность в море"]]
     .map(([v,l]) => `<div class="om-stat"><b>${typeof v==="number"?fmt(v):v}</b><span>${l}</span></div>`).join("");
-  document.getElementById("attr").innerHTML = esc(D.attribution) + ` Обновлено: ${esc(D.updated)}. Подробная коммерческая карта всех проектов: <a href="https://map.tgs4c.com/offshorewind/" target="_blank" rel="noopener">4C Offshore</a>.`;
+  document.getElementById("attr").innerHTML = esc(D.attribution) + (ON.attribution ? " " + esc(ON.attribution) : "")
+    + ` Обновлено: ${esc(D.updated)}. Подробная коммерческая карта всех проектов: <a href="https://map.tgs4c.com/offshorewind/" target="_blank" rel="noopener">4C Offshore</a>.`;
 
   const map = L.map("map", {preferCanvas:true, zoomControl:false, worldCopyJump:false}).setView([56, 6], 4);
   L.control.zoom({position:"bottomright"}).addTo(map);
   const box = document.querySelector(".om-mapbox");
   map.on("popupopen", () => box.classList.add("pp-open")); map.on("popupclose", () => box.classList.remove("pp-open"));
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 12, minZoom: 3,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · данные объектов: <a href="https://emodnet.ec.europa.eu/">EMODnet</a> (CC BY 4.0)'}).addTo(map);
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">участники OpenStreetMap</a> (карта и ветропарки на суше, ODbL) · море и платформы: <a href="https://emodnet.ec.europa.eu/">EMODnet</a> (CC BY 4.0)'}).addTo(map);
 
   const vac = D.vacancies || {};
   const groups = {}, all = [];
   const radius = x => x.k === "p" ? 3.2 : Math.max(4, Math.min(13, 3 + Math.sqrt((x.mw || 50) / 18)));
-  LAYERS.forEach(Lr => groups[Lr.id] = L.layerGroup());
-  const pick = x => x.k === "p" ? "p" : "w_" + x.s;
+  LAYERS.forEach(Lr => groups[Lr.id] = Lr.id === "on"
+    ? L.markerClusterGroup({showCoverageOnHover:false, maxClusterRadius:45, disableClusteringAtZoom:9, chunkedLoading:true,
+        iconCreateFunction: c => L.divIcon({html:`<div>${c.getChildCount()}</div>`, className:"on-cl", iconSize:[40,40]})})
+    : L.layerGroup());
+  const pick = x => x.k === "p" ? "p" : x.k === "on" ? "on" : "w_" + x.s;
   function popup(x){
     const id = pick(x), Lr = LAYERS.find(l => l.id === id), v = vac[x.c];
-    const facts = x.k === "w"
+    const facts = x.k === "on" ? [x.mw ? `<span><b>${fmt(x.mw)}</b> МВт</span>` : "", "<span>на суше</span>"]
+      : x.k === "w"
       ? [x.mw ? `<span><b>${fmt(x.mw)}</b> МВт</span>` : "", x.t ? `<span><b>${x.t}</b> турбин</span>` : "", x.y ? `<span>с <b>${esc(x.y)}</b></span>` : "", x.f ? `<span><b>плавучий</b></span>` : ""]
       : [x.pr ? `<span>добыча: <b>${esc(x.pr)}</b></span>` : "", x.op ? `<span>оператор: <b>${esc(x.op)}</b></span>` : "", x.s === "build" ? "<span><b>строится</b></span>" : ""];
     const vv = v ? (v.wind + v.oil_gas) : 0;
@@ -243,16 +259,16 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       ${vv ? `<div class="pp-vac">● ${vv} ${vv===1?"вакансия":vv<5?"вакансии":"вакансий"} в стране за 2 недели (наш радар)</div>` : ""}
       <a class="pp-btn" href="https://t.me/fiforoute_support_bot?start=map" target="_blank" rel="noopener">Подойдёт ли мой опыт? →</a>`;
   }
-  [...D.platforms, ...D.wind].forEach(x => {
+  [...D.platforms, ...D.wind, ...onPts].forEach(x => {
     const id = pick(x), Lr = LAYERS.find(l => l.id === id);
-    const m = L.circleMarker(x.ll, {radius: radius(x), color: Lr.color, weight: x.k==="p"?0.5:1.2, fillColor: Lr.color,
+    const m = L.circleMarker(x.ll, {radius: x.k === "on" ? 5 : radius(x), color: Lr.color, weight: x.k==="p"?0.5:1.2, fillColor: Lr.color,
       fillOpacity: x.k==="p" ? .55 : .75, opacity: .9}).bindPopup(() => popup(x), {maxWidth: 290, autoPanPaddingTopLeft: L.point(12, 64), autoPanPaddingBottomRight: L.point(12, 24)});
     m._x = x; groups[id].addLayer(m); all.push(m);
   });
   LAYERS.forEach(Lr => { if (Lr.on) groups[Lr.id].addTo(map); });
 
-  const countries = [...new Set([...D.wind, ...D.platforms].map(x => x.c).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ru"));
-  const count = id => (id==="p" ? D.platforms : D.wind.filter(x => "w_"+x.s === id)).length;
+  const countries = [...new Set([...D.wind, ...D.platforms, ...onPts].map(x => x.c).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ru"));
+  const count = id => (id==="p" ? D.platforms : id==="on" ? onPts : D.wind.filter(x => "w_"+x.s === id)).length;
   const bar = document.getElementById("bar");
   bar.innerHTML = LAYERS.map(Lr => `<button class="om-chip ${Lr.on?"":"off"}" data-l="${Lr.id}" aria-pressed="${Lr.on}"><i style="background:${Lr.color}"></i>${Lr.label}<span class="n">${count(Lr.id)}</span></button>`).join("")
     + `<select class="om-sel" id="cty" aria-label="Страна"><option value="">Вся Европа</option>${countries.map(c=>`<option>${esc(c)}</option>`).join("")}</select>`;
@@ -268,12 +284,12 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   }
   document.getElementById("cty").onchange = e => focusCountry(e.target.value);
 
-  const onMap = new Set([...D.wind, ...D.platforms].map(x => x.c));
+  const onMap = new Set([...D.wind, ...D.platforms, ...onPts].map(x => x.c));
   const allVac = Object.entries(vac).map(([c,v]) => [c, v.wind + v.oil_gas, v]).sort((a,b) => b[1]-a[1]);
   const vacRows = allVac.filter(r => onMap.has(r[0])).slice(0, 8);
   const outside = allVac.filter(r => !onMap.has(r[0])).slice(0, 4);
   document.getElementById("vac").innerHTML = vacRows.map(([c,n,v]) => {
-    const objs = [...D.wind, ...D.platforms].filter(x => x.c === c && x.s !== "plan").length;
+    const objs = [...D.wind, ...D.platforms, ...onPts].filter(x => x.c === c && x.s !== "plan").length;
     return `<div class="om-c" data-c="${esc(c)}"><span>${esc(c)}</span><b>${n}</b><small>${v.wind?`ветер ${v.wind}`:""}${v.wind&&v.oil_gas?" · ":""}${v.oil_gas?`нефть/газ ${v.oil_gas}`:""}${objs?` · объектов на карте: ${objs}`:""}</small></div>`;
   }).join("") + (outside.length ? `<p class="om-muted">За пределами Европы: ${outside.map(([c,n]) => `${esc(c)} ${n}`).join(" · ")}</p>` : "")
     || '<div class="om-muted">Нет данных</div>';
