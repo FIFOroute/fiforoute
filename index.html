@@ -63,7 +63,7 @@
   "knowsLanguage": [
     "ru"
   ],
-  "priceRange": "$169–$1299",
+  "priceRange": "$19–$1299",
   "contactPoint": [
     {
       "@type": "ContactPoint",
@@ -245,13 +245,22 @@
   .nav-links{display:flex;align-items:center;gap:clamp(14px,1.6vw,28px);}
   .nav-links a{font-size:14.5px;color:var(--slate-light);font-weight:600;transition:color .15s;position:relative;white-space:nowrap;}
   .nav-right .btn{white-space:nowrap;}
-  @media(max-width:1360px){.nav-links a{font-size:13.5px;}}
+  @media(max-width:1360px){.nav-links a,.nav-dd-btn{font-size:13.5px;}}
   .nav-links a::after{
     content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;
     background:var(--orange);transition:width .2s ease;border-radius:2px;
   }
   .nav-links a:hover{color:var(--ice);}
   .nav-links a:hover::after{width:100%;}
+  /* 05.12: «Инструменты» — nolaižamā izvēlne (datorā hover/fokuss/klikšķis, telefonā saraksts) */
+  .nav-dd{position:relative;}
+  .nav-dd-btn{font:inherit;font-size:14.5px;font-weight:600;color:var(--slate-light);background:none;border:0;padding:0;cursor:pointer;white-space:nowrap;}
+  .nav-dd-btn:hover{color:var(--ice);}
+  .nav-dd-menu{display:none;position:absolute;top:100%;left:-16px;padding:16px 18px 14px;flex-direction:column;gap:14px;min-width:260px;background:var(--navy);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 32px rgba(0,0,0,.4);z-index:60;}
+  .nav-dd:hover .nav-dd-menu,.nav-dd:focus-within .nav-dd-menu,.nav-dd.open .nav-dd-menu{display:flex;}
+  .nav-links.mobile-open .nav-dd-menu{display:flex;position:static;border:0;box-shadow:none;background:none;padding:12px 0 0 14px;min-width:0;}
+  .sg-more{font-size:14px;}
+  .sg-more a{color:var(--orange);font-weight:600;}
   .nav-right{display:flex;align-items:center;gap:12px;}
   .nav-socials{display:flex;gap:8px;}
   .nav-socials .soc{width:36px;height:36px;border-radius:9px;}
@@ -1274,9 +1283,15 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     <nav class="nav-links" id="navLinks">
       <a href="#about">О нас</a>
       <a href="#visa">Виза</a>
-      <a href="/karta/">Карта</a>
-      <a href="/kalkulyator/">Зарплаты</a>
-      <a href="#services">Пакеты</a>
+      <div class="nav-dd" id="navTools">
+        <button type="button" class="nav-dd-btn" aria-expanded="false" aria-haspopup="true">Инструменты ▾</button>
+        <div class="nav-dd-menu">
+          <a href="/karta/">Карта ветропарков и платформ</a>
+          <a href="/kalkulyator/">Калькулятор вахты и зарплат</a>
+          <a href="/proverka-vakansii/">Проверка вакансии</a>
+        </div>
+      </div>
+      <a href="/pakety/">Пакеты и цены</a>
       <a href="#community">Сообщество</a>
       <a href="#blog">Блог</a>
       <a href="#faq">FAQ</a>
@@ -1481,6 +1496,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
             <span class="sg-who">Впервые думаю о вахте</span>
             <h3>«Хочу на вахту за границу — но не знаю, с чего начать»</h3>
             <p>Минутный тест покажет, подходит ли ваш опыт, и даст план из 3 шагов. Чек-лист документов — в подарок.</p>
+            <p class="sg-more">Нужен личный план с курсами и сроками? <a href="/pakety/#marshrut">«Маршрут на вахту» — $49</a></p>
             <a class="sg-btn" href="#quiz">Пройти тест →</a>
           </div>
         </article>
@@ -2244,8 +2260,10 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
           </div>
           <div class="form-row">
             <div class="field"><label for="email">Email</label><input type="email" id="email" required placeholder="you@example.com"></div>
-            <div class="field"><label for="package">Интересующий пакет</label>
+            <div class="field"><label for="package">Что вас интересует</label>
               <select id="package">
+                <option>Маршрут на вахту</option>
+                <option>Аудит резюме под вакансию</option>
                 <option>Старт</option>
                 <option selected>Карьерный билдер</option>
                 <option>Акселератор</option>
@@ -2526,6 +2544,11 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         title = 'Акселератор или VIP под ключ';
         text = 'У вас уже есть язык и профильный опыт — можно сразу переходить к подготовке к собеседованиям и визовому сопровождению, не теряя времени на базовые шаги.';
         recommendedPackage = 'Акселератор';
+      } else if(answers.experience === 'none' || answers.specialty === 'none'){
+        // 05.12: iesācējam — «Маршрут на вахту» (tā pati loģika: growth-engine/agents/core/quiz_plan.py is_beginner)
+        title = 'Начните с личного маршрута';
+        text = 'Опыта в отрасли пока нет — это нормально, многие так начинают. Сначала поймите путь целиком: какое направление вам подходит, какие страны открыты с вашим паспортом, какие курсы нужны и в каком порядке. Первые шаги — бесплатно в Telegram, а личный план за $49 — «Маршрут на вахту».';
+        recommendedPackage = 'Маршрут на вахту';
       } else {
         title = 'Старт или Карьерный билдер';
         text = 'Лучше начать с крепкого резюме под ATS-стандарт и разбора визового маршрута с менеджером — это даст ясный следующий шаг, даже если сейчас нет языка или профильного опыта.';
@@ -2533,6 +2556,11 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       }
 
       window.__fifoQuizPackage = recommendedPackage;
+      if(ctaContact){
+        const route = recommendedPackage === 'Маршрут на вахту';
+        ctaContact.href = route ? '/pakety/#marshrut' : '#contact';
+        ctaContact.textContent = route ? 'Маршрут на вахту — $49' : 'Выбрать пакет';
+      }
       // 28.11: bots uzreiz sūta PDF + plānu pēc atbildēm. Kodi = growth-engine/agents/core/quiz_plan.py (LETTERS, ORDER)
       const ctaTg = document.getElementById('quizCtaTg');
       const L = {specialty:{tech:'t',worker:'w',marine:'m',none:'n'}, english:{basic:'b',conversational:'c',fluent:'f',none:'n'},
@@ -2906,6 +2934,19 @@ document.addEventListener('DOMContentLoaded', function(){
     var p=d.date.split('.'), age=(Date.now()-new Date(+p[2],p[1]-1,+p[0]))/864e5;
     if(age<21) $('kn-tag').textContent='Последний пост';
   }).catch(function(){});
+})();
+</script>
+<script>
+(function(){
+  var dd = document.getElementById('navTools');
+  if(!dd) return;
+  var btn = dd.querySelector('.nav-dd-btn');
+  btn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = dd.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('click', function(){ dd.classList.remove('open'); btn.setAttribute('aria-expanded','false'); });
 })();
 </script>
 </body>
