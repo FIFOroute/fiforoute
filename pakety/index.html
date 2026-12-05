@@ -304,8 +304,12 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     </a>
   </div>
 
+  <div class="callout" id="marshrut">
+    <p><strong>Только начинаете и не знаете, с чего начать? «Маршрут на вахту» — $49.</strong> Созвон 30 минут, а в течение 2 рабочих дней после него — план на одной странице: направление (ветряки на суше, в море или нефтяные платформы), какие страны открыты с вашим паспортом, какие курсы нужны и в каком порядке, примерный бюджет и сроки. Резюме для этого не нужно. Если в течение 14 дней закажете пакет, $49 вычтем. <a href="https://buy.stripe.com/28E5kE5Bd2PFcAe20328807" target="_blank" rel="noopener">Оплатить $49 →</a></p>
+  </div>
+
   <div class="callout">
-    <p><strong>Не готовы к пакету? Начните с аудита за $39.</strong> Пришлите резюме и вакансию — за 2 рабочих дня покажем, что мешает пройти отбор, и проверим вакансию на визу и мошенников. Если в течение 7 дней закажете пакет, $39 вычтем. <a href="/pakety/audit/">Подробнее об аудите →</a></p>
+    <p><strong>Есть резюме и вакансия, но не готовы к пакету? Начните с аудита за $39.</strong> Пришлите резюме и вакансию — за 2 рабочих дня покажем, что мешает пройти отбор, и проверим вакансию на визу и мошенников. Если в течение 7 дней закажете пакет, $39 вычтем. <a href="/pakety/audit/">Подробнее об аудите →</a></p>
   </div>
 
   <div class="callout">
@@ -401,7 +405,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 </footer>
 <script>
 document.addEventListener('DOMContentLoaded', function(){
-  var pkgs = {'28800':'Start','28801':'Karjernyj bilder','28802':'Akselerator','28803':'VIP'};
+  var pkgs = {'28800':'Start','28801':'Karjernyj bilder','28802':'Akselerator','28803':'VIP','28807':'Marshrut'};
   document.querySelectorAll('a[href*="buy.stripe.com"]').forEach(function(a){
     a.addEventListener('click', function(){
       var suffix = a.href.slice(-5);
