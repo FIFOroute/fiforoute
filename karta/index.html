@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Карта вахты: ветропарки на суше и в море, платформы Европы | FIFO Route</title>
-<meta name="description" content="Интерактивная карта ветропарков на суше и в море и нефтегазовых платформ Европы: что работает, что строится, кто нужен на объектах и сколько вакансий в каждой стране. Данные EMODnet и OpenStreetMap, обновляются еженедельно.">
+<title>Карта вахты: ветропарки и платформы Европы | FIFO Route</title>
+<meta name="description" content="Интерактивная карта ветропарков на суше и в море и нефтегазовых платформ Европы: что работает и строится, кто нужен и сколько вакансий. EMODnet и OSM.">
 <link rel="canonical" href="https://fiforoute.work/karta/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Карта вахты: ветропарки и платформы Европы">
-<meta property="og:description" content="Интерактивная карта ветропарков на суше и в море и нефтегазовых платформ Европы: что работает, что строится, кто нужен на объектах и сколько вакансий в каждой стране. Данные EMODnet и OpenStreetMap, обновляются еженедельно.">
+<meta property="og:description" content="Интерактивная карта ветропарков на суше и в море и нефтегазовых платформ Европы: что работает и строится, кто нужен и сколько вакансий. EMODnet и OSM.">
 <meta property="og:url" content="https://fiforoute.work/karta/">
 <meta property="og:image" content="https://fiforoute.work/assets/og-banner.jpg">
 <meta property="og:locale" content="ru_RU">
@@ -146,6 +146,21 @@ t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
 y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 })(window, document, "clarity", "script", "xu5r0anx2y");
 </script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "url": "https://fiforoute.work/karta/", "inLanguage": "ru", "mainEntity": [{"@type": "Question", "name": "Откуда данные на карте?", "acceptedAnswer": {"@type": "Answer", "text": "Морские ветропарки и платформы — из открытых данных EMODnet (CC BY 4.0), ветропарки на суше — из OpenStreetMap (ODbL). Карта обновляется еженедельно."}}, {"@type": "Question", "name": "Что значат статусы «работают», «строятся», «в планах»?", "acceptedAnswer": {"@type": "Answer", "text": "Это статус проекта по данным EMODnet: ветропарк уже работает, находится в стройке или только запланирован. Статус может отставать от реальности на несколько недель."}}, {"@type": "Question", "name": "Точка на карте — это вакансия?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Точка — это объект, где работают люди. Вакансии публикуют операторы и подрядчики, а число вакансий по стране — это наша выборка за последние две недели."}}, {"@type": "Question", "name": "Можно ли по карте выбрать страну для работы?", "acceptedAnswer": {"@type": "Answer", "text": "Карта помогает понять, где больше объектов. Но выбор страны зависит ещё и от визы, языка, ваших сертификатов и опыта. Начать можно с бесплатного вопроса в нашем Telegram-боте."}}]}
+</script>
+<style>
+  .tool-info{padding:10px 0 30px;}
+  .tool-info .ti-wrap{max-width:820px;margin:0 auto;padding:0 24px;}
+  .tool-info h2{font-family:'Oswald',sans-serif;font-size:26px;line-height:1.25;margin:34px 0 12px;color:var(--ice);}
+  .tool-info p,.tool-info li{color:var(--slate-light);font-size:16px;line-height:1.7;}
+  .tool-info p{margin:0 0 12px;}
+  .tool-info ul{margin:0 0 12px 20px;}
+  .tool-info details{border:1px solid var(--line-strong);border-radius:12px;padding:14px 18px;margin:0 0 10px;background:rgba(255,255,255,.02);}
+  .tool-info summary{cursor:pointer;font-weight:700;color:var(--ice);font-size:16px;}
+  .tool-info details p{margin:10px 0 0;}
+  @media(max-width:600px){.tool-info .ti-wrap{padding:0 16px}.tool-info h2{font-size:22px}}
+</style>
 </head>
 <body>
 
@@ -188,6 +203,22 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     </div>
     <p class="om-attr" id="attr"></p>
   </div>
+</section>
+<section class="tool-info">
+<div class="ti-wrap">
+<h2>Что показывает карта вахты</h2>
+<p>На карте — ветропарки в морях Европы (работают, строятся, в планах), ветропарки на суше и нефтегазовые платформы. Нажмите на страну, чтобы увидеть её объекты, кто нужен на таких объектах и сколько вакансий по этой стране мы нашли за последние две недели.</p>
+<p>Каждая точка — это объект, где постоянно нужны люди: монтаж, обслуживание, ремонт и проверки. Но точка на карте — не вакансия. Вакансии публикуют сами операторы и подрядчики, и набор зависит от сезона и проекта.</p>
+<h2>Откуда данные</h2>
+<p>Ветропарки в море и платформы — из открытых данных EMODnet (European Marine Observation and Data Network, лицензия CC BY 4.0). Ветропарки на суше — из OpenStreetMap (лицензия ODbL). Мы обновляем карту еженедельно. Статус проекта берётся из источника и может отставать от реальности на несколько недель.</p>
+<h2>Кто нужен на объектах</h2>
+<p>На ветропарках — техники обслуживания, электрики, механики, монтажники, промальпинисты для ремонта лопастей. На платформах — механики, электрики, сварщики, такелажники и другие рабочие специальности. Подробнее о профессиях: <a href="/blog/tehnik-vetrogeneratora.html">техник ветрогенератора</a>, <a href="/blog/rabota-offshore-vetryaki.html">работа на офшорных ветряках</a>, <a href="/blog/rabota-na-neftyanoy-platforme.html">работа на нефтяной платформе</a>.</p>
+<h2>Частые вопросы</h2>
+<details><summary>Откуда данные на карте?</summary><p>Морские ветропарки и платформы — из открытых данных EMODnet (CC BY 4.0), ветропарки на суше — из OpenStreetMap (ODbL). Карта обновляется еженедельно.</p></details>
+<details><summary>Что значат статусы «работают», «строятся», «в планах»?</summary><p>Это статус проекта по данным EMODnet: ветропарк уже работает, находится в стройке или только запланирован. Статус может отставать от реальности на несколько недель.</p></details>
+<details><summary>Точка на карте — это вакансия?</summary><p>Нет. Точка — это объект, где работают люди. Вакансии публикуют операторы и подрядчики, а число вакансий по стране — это наша выборка за последние две недели.</p></details>
+<details><summary>Можно ли по карте выбрать страну для работы?</summary><p>Карта помогает понять, где больше объектов. Но выбор страны зависит ещё и от визы, языка, ваших сертификатов и опыта. Начать можно с бесплатного вопроса в нашем Telegram-боте.</p></details>
+</div>
 </section>
 </main>
 
